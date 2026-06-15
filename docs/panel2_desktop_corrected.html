@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MobilitySignal · Partnership Tracker · Desktop</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══ DESIGN SYSTEM EXACT DU PROJET (src/style.css) ═══ */
+:root {
+  --bg: #020b18;
+  --surface: #071525;
+  --surface2: #0c1f38;
+  --surface3: #112845;
+  --cyan: #00c8ff;
+  --cyan2: #00e5ff;
+  --coral: #ff6b6b;
+  --coral2: #ff8e53;
+  --text: #d4e8ff;
+  --text2: #7ba3c4;
+  --muted: #3a5a7a;
+  --opp: #00e5a0;
+  --threat: #ff4d6a;
+  --watch: #ffb830;
+  --border: rgba(0, 200, 255, 0.12);
+  --border-hi: rgba(0, 200, 255, 0.35);
+  --font-d: 'Rajdhani', system-ui, sans-serif;
+  --font-m: 'Space Mono', monospace;
+  --font-b: 'DM Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { font-family: var(--font-b); background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; }
+
+/* Canvas background */
+#bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.scanlines {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background-image: repeating-linear-gradient(to bottom, rgba(0,0,0,0.4) 0, rgba(0,0,0,0.4) 1px, transparent 1px, transparent 3px);
+  mix-blend-mode: soft-light;
+}
+#app { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100vh; }
+
+/* ─── NAV — replica exacte de MobilitySignalView.vue ─── */
+nav {
+  flex-shrink: 0; display: flex; align-items: center;
+  padding: 0 28px; height: 58px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(2,11,24,0.92); backdrop-filter: blur(20px); gap: 24px;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; margin-right: 8px; }
+.pulse-dot {
+  width: 8px; height: 8px; background: var(--opp); border-radius: 50%;
+  animation: pulse-dot 2s infinite; flex-shrink: 0;
+}
+@keyframes pulse-dot {
+  0%,100% { box-shadow: 0 0 0 0 rgba(0,229,160,0.6); }
+  50%      { box-shadow: 0 0 0 6px rgba(0,229,160,0); }
+}
+.logo-text { font-family: var(--font-d); font-size: 20px; font-weight: 700; letter-spacing: 4px; color: var(--cyan2); text-transform: uppercase; }
+.logo-sub  { font-family: var(--font-m); font-size: 9px; color: var(--text2); letter-spacing: 2px; }
+.nav-tabs  { display: flex; gap: 4px; margin-left: auto; }
+.nav-tab {
+  font-family: var(--font-d); font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  padding: 6px 20px; border: 1px solid transparent; border-radius: 3px;
+  cursor: pointer; color: var(--text2); background: transparent; transition: all 0.2s;
+  position: relative; display: inline-flex; align-items: center; gap: 6px;
+}
+.nav-tab:hover { color: var(--text); border-color: var(--border); }
+.nav-tab.active { color: var(--cyan2); border-color: var(--border-hi); background: rgba(0,200,255,0.06); }
+.nav-tab.active::after { content:''; position:absolute; bottom:-1px; left:0; right:0; height:2px; background:var(--cyan2); }
+.nav-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 18px; padding: 0 4px; border-radius: 3px;
+  background: rgba(0,200,255,0.12); font-family: var(--font-m); font-size: 9px; color: var(--cyan);
+}
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.root-badge { font-family: var(--font-m); font-size: 9px; color: var(--coral); letter-spacing: 1px; border: 1px solid rgba(255,107,107,0.3); padding: 3px 8px; border-radius: 2px; }
+.btn-pres { font-family: var(--font-m); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--text2); background: transparent; border: 1px solid transparent; border-radius: 4px; padding: 6px 10px; cursor: pointer; }
+.btn-settings { width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 4px; background: transparent; color: var(--text2); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+
+/* ─── Panel 2 ─── */
+.panel { display: flex; flex: 1; flex-direction: column; overflow: hidden; }
+.panel-tracker-root { display: flex; flex-direction: column; height: 100%; }
+
+/* Header */
+.p2-header { flex-shrink: 0; padding: 16px 28px 14px; border-bottom: 1px solid var(--border); }
+.p2-title-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+.panel-title { font-family: var(--font-d); font-size: 26px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--text); }
+.panel-title span { color: var(--cyan2); }
+.panel-sub { font-family: var(--font-m); font-size: 10px; color: var(--text2); letter-spacing: 1px; }
+.info-btn {
+  flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.25); background: rgba(0,200,255,0.12);
+  color: var(--cyan2); font-family: var(--font-m); font-size: 12px; font-weight: 600;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* Source badge */
+.source-badge {
+  display: inline-flex; align-items: center; gap: 5px; margin-bottom: 10px;
+  font-family: var(--font-m); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 2px; cursor: pointer;
+}
+.source-badge.manual-json { color: var(--text2); border: 1px solid var(--border); background: transparent; }
+.source-badge.manual-gdocs { color: var(--watch); border: 1px solid rgba(255,184,48,0.35); background: rgba(255,184,48,0.06); }
+.source-badge.auto-agent { color: var(--opp); border: 1px solid rgba(0,229,160,0.35); background: rgba(0,229,160,0.06); }
+.source-badge-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+/* Stats */
+.p2-stats { display: flex; gap: 28px; margin-bottom: 12px; }
+.p2-stat { display: flex; flex-direction: column; }
+.p2-stat .n { font-family: var(--font-d); font-size: 30px; font-weight: 700; color: var(--cyan2); line-height: 1; }
+.p2-stat .l { font-family: var(--font-m); font-size: 9px; color: var(--text2); letter-spacing: 1px; text-transform: uppercase; }
+
+/* Filters */
+.p2-filters { display: flex; gap: 8px; align-items: center; }
+.p2-filters-pills { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+.filter-group { display: flex; flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
+.filter-group + .filter-group { margin-left: 20px; padding-left: 20px; border-left: 1px solid rgba(255,255,255,0.2); }
+.filter-group-label { font-family: var(--font-m); font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text2); }
+.filter-btn {
+  font-family: var(--font-d); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  padding: 5px 12px; border: 1px solid var(--border); border-radius: 3px;
+  background: transparent; color: var(--text2); cursor: pointer; transition: all 0.15s;
+}
+.filter-btn:hover { border-color: var(--border-hi); color: var(--text); }
+.filter-btn.active { background: rgba(0,200,255,0.08); border-color: var(--border-hi); color: var(--cyan2); }
+
+/* ─── Body: sidebar + table + detail ─── */
+.p2-body { flex: 1; overflow: hidden; display: flex; min-height: 0; }
+
+/* Left sidebar — Data Source config */
+.p2-sidebar {
+  width: 260px; flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  display: flex; flex-direction: column;
+  overflow-y: auto;
+}
+.p2-sidebar::-webkit-scrollbar { width: 3px; }
+.p2-sidebar::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 2px; }
+
+.sidebar-section { padding: 14px; border-bottom: 1px solid var(--border); }
+.sidebar-section-title {
+  font-family: var(--font-m); font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text2); margin-bottom: 10px;
+}
+
+/* Mode tabs */
+.mode-tabs { display: flex; gap: 4px; margin-bottom: 12px; }
+.mode-tab {
+  flex: 1; font-family: var(--font-d); font-size: 11px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 6px 8px; border: 1px solid var(--border); border-radius: 3px;
+  background: transparent; color: var(--text2); cursor: pointer; transition: all 0.15s;
+  text-align: center;
+}
+.mode-tab.active { border-color: var(--border-hi); color: var(--cyan2); background: rgba(0,200,255,0.08); }
+
+/* Sub-tabs (JSON / Google Docs) */
+.sub-tabs { display: flex; gap: 0; margin-bottom: 12px; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; }
+.sub-tab {
+  flex: 1; font-family: var(--font-m); font-size: 9px; letter-spacing: 1px; text-transform: uppercase;
+  padding: 6px 8px; border: none; background: transparent; color: var(--text2); cursor: pointer;
+  text-align: center; transition: all 0.15s;
+}
+.sub-tab + .sub-tab { border-left: 1px solid var(--border); }
+.sub-tab.active { background: rgba(0,200,255,0.08); color: var(--cyan2); }
+
+/* Form elements */
+.form-label { font-family: var(--font-m); font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--text2); margin-bottom: 5px; display: block; }
+.form-input {
+  width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 8px 10px; font-family: var(--font-m); font-size: 11px; color: var(--text);
+  outline: none; transition: border-color 0.2s; margin-bottom: 10px;
+}
+.form-input:focus { border-color: var(--border-hi); }
+.form-textarea {
+  width: 100%; height: 70px; resize: none;
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 8px 10px; font-family: var(--font-m); font-size: 10px; color: var(--text2);
+  outline: none; margin-bottom: 10px;
+}
+.form-select {
+  width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 7px 10px; font-family: var(--font-m); font-size: 10px; color: var(--text2);
+  outline: none; cursor: pointer; margin-bottom: 10px; -webkit-appearance: none;
+}
+
+/* Drop zone */
+.drop-zone {
+  border: 1px dashed var(--border-hi); border-radius: 4px; padding: 14px 10px;
+  text-align: center; cursor: pointer; transition: all 0.2s; margin-bottom: 10px;
+}
+.drop-zone:hover { border-color: var(--cyan2); background: rgba(0,200,255,0.04); }
+.drop-zone-icon { font-size: 20px; margin-bottom: 4px; }
+.drop-zone-text { font-family: var(--font-m); font-size: 9px; color: var(--text2); letter-spacing: 0.5px; }
+
+/* Schema preview */
+.schema-preview {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 10px; margin-bottom: 10px;
+  font-family: var(--font-m); font-size: 9px; line-height: 1.8; color: var(--text2);
+}
+.schema-preview .key { color: var(--cyan2); }
+.schema-preview .val { color: var(--opp); }
+
+/* Btn primary */
+.btn-primary {
+  width: 100%; padding: 8px 14px; background: rgba(0,200,255,0.1);
+  border: 1px solid var(--border-hi); border-radius: 3px; color: var(--cyan2);
+  font-family: var(--font-d); font-size: 12px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; cursor: pointer; transition: all 0.2s; text-align: center;
+}
+.btn-primary:hover { background: rgba(0,200,255,0.18); }
+
+/* Agent sidebar content */
+.agent-status-card {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 4px; margin-bottom: 10px;
+}
+.agent-status-info .title { font-family: var(--font-d); font-size: 13px; font-weight: 600; color: var(--text); }
+.agent-status-info .sub { font-family: var(--font-m); font-size: 9px; color: var(--opp); margin-top: 1px; }
+
+/* Toggle */
+.toggle { position: relative; width: 36px; height: 20px; flex-shrink: 0; cursor: pointer; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle-track {
+  position: absolute; inset: 0; border-radius: 10px;
+  background: var(--surface3); border: 1px solid var(--border); transition: all 0.2s;
+}
+.toggle input:checked ~ .toggle-track { background: rgba(0,229,160,0.3); border-color: var(--opp); }
+.toggle-thumb {
+  position: absolute; top: 2px; left: 2px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--text2); transition: transform 0.2s;
+}
+.toggle input:checked ~ .toggle-thumb { transform: translateX(16px); background: var(--opp); }
+
+/* Run stats */
+.run-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.run-stat {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 3px;
+  padding: 8px; text-align: center;
+}
+.run-stat .n { font-family: var(--font-d); font-size: 20px; font-weight: 700; color: var(--cyan2); line-height: 1; }
+.run-stat .n.green { color: var(--opp); }
+.run-stat .n.red { color: var(--threat); }
+.run-stat .l { font-family: var(--font-m); font-size: 8px; color: var(--text2); letter-spacing: 0.5px; margin-top: 2px; }
+
+/* Config rows */
+.config-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.config-row-label { font-family: var(--font-m); font-size: 10px; color: var(--text2); }
+.config-select {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 2px;
+  padding: 4px 8px; font-family: var(--font-m); font-size: 10px; color: var(--text);
+  outline: none; cursor: pointer; -webkit-appearance: none;
+}
+.config-select.claude { color: var(--cyan2); border-color: var(--border-hi); }
+
+/* Review mode toggle row */
+.review-mode-row {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 10px; background: rgba(255,184,48,0.04);
+  border: 1px solid rgba(255,184,48,0.2); border-radius: 4px; margin-bottom: 10px;
+}
+.review-mode-row input { flex-shrink: 0; margin-top: 2px; accent-color: var(--watch); }
+.review-mode-row .review-label { font-family: var(--font-m); font-size: 9px; color: var(--watch); letter-spacing: 0.5px; }
+.review-mode-row .review-sub { font-family: var(--font-m); font-size: 9px; color: var(--text2); margin-top: 2px; }
+
+/* Pending items */
+.pending-header {
+  display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
+  font-family: var(--font-m); font-size: 9px; text-transform: uppercase; letter-spacing: 1px; color: var(--text2);
+}
+.pending-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: rgba(255,184,48,0.15); color: var(--watch);
+  font-size: 9px; border: 1px solid rgba(255,184,48,0.3);
+}
+.pending-item {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 4px;
+  padding: 10px; margin-bottom: 6px;
+}
+.pending-item-header { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+.pending-oem { font-family: var(--font-d); font-size: 14px; font-weight: 600; color: var(--text); }
+.pending-tech { font-family: var(--font-m); font-size: 10px; color: var(--cyan); }
+.pending-meta { font-family: var(--font-m); font-size: 9px; color: var(--text2); margin-bottom: 8px; }
+.pending-actions { display: flex; gap: 6px; }
+.btn-approve {
+  flex: 1; padding: 5px; background: rgba(0,229,160,0.08);
+  border: 1px solid rgba(0,229,160,0.35); border-radius: 3px;
+  font-family: var(--font-m); font-size: 9px; color: var(--opp);
+  cursor: pointer; text-align: center; letter-spacing: 0.5px;
+}
+.btn-reject {
+  width: 28px; padding: 5px; background: rgba(255,77,106,0.06);
+  border: 1px solid rgba(255,77,106,0.25); border-radius: 3px;
+  font-family: var(--font-m); font-size: 10px; color: var(--threat);
+  cursor: pointer; text-align: center;
+}
+
+/* Run btn */
+.btn-run {
+  width: 100%; padding: 10px; margin-top: 4px;
+  background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.4); border-radius: 3px;
+  font-family: var(--font-d); font-size: 13px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--opp); cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-run:hover { background: rgba(0,229,160,0.18); box-shadow: 0 0 20px rgba(0,229,160,0.15); }
+
+/* Type filter badges in sidebar */
+.type-filter-list { display: flex; flex-direction: column; gap: 4px; }
+.type-filter-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 8px; border: 1px solid var(--border); border-radius: 3px;
+  cursor: pointer; transition: all 0.15s;
+}
+.type-filter-row:hover { border-color: var(--border-hi); }
+.type-filter-row.active { border-color: var(--border-hi); background: rgba(0,200,255,0.06); }
+.type-filter-name { font-family: var(--font-d); font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text2); }
+.type-filter-row.active .type-filter-name { color: var(--cyan2); }
+.type-filter-count { font-family: var(--font-m); font-size: 9px; color: var(--text2); }
+
+/* ─── Table ─── */
+.tracker-table { flex: 1; overflow-y: auto; min-width: 0; }
+.tracker-table::-webkit-scrollbar { width: 4px; }
+.tracker-table::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 2px; }
+.tracker-table table { width: 100%; border-collapse: collapse; }
+.tracker-table thead th {
+  font-family: var(--font-m); font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text2); padding: 8px 14px; text-align: left;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; background: var(--bg); z-index: 1;
+}
+.tracker-table tbody tr { border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s; }
+.tracker-table tbody tr:hover { background: rgba(0,200,255,0.04); }
+.tracker-table tbody tr.selected { background: rgba(0,200,255,0.08); border-color: var(--border-hi); }
+.tracker-table tbody td { padding: 9px 14px; font-size: 13px; color: var(--text2); }
+.td-oem { font-family: var(--font-d); font-size: 14px; font-weight: 600; color: var(--text) !important; }
+.td-tech { font-family: var(--font-m); font-size: 11px; color: var(--cyan) !important; }
+.td-type { font-family: var(--font-m); font-size: 10px; }
+
+/* Auto-enriched dot */
+.auto-dot {
+  display: inline-block; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--opp); margin-right: 6px; vertical-align: middle; opacity: 0.8;
+}
+
+/* Status badges */
+.status-badge { display: inline-block; font-family: var(--font-m); font-size: 9px; letter-spacing: 1px; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; border: 1px solid; }
+.status-Active    { color: var(--opp);   border-color: rgba(0,229,160,0.3);  background: rgba(0,229,160,0.06); }
+.status-Announced { color: var(--cyan);  border-color: rgba(0,200,255,0.3);  background: rgba(0,200,255,0.06); }
+.status-Pilot     { color: var(--watch); border-color: rgba(255,184,48,0.3); background: rgba(255,184,48,0.06); }
+.status-Expanded  { color: var(--cyan2); border-color: rgba(0,229,255,0.3);  background: rgba(0,229,255,0.06); }
+
+/* ─── Detail panel (right) ─── */
+.detail-panel { width: 0; overflow: hidden; border-left: 1px solid var(--border); background: var(--surface); transition: width 0.3s ease; flex-shrink: 0; }
+.detail-panel.open { width: 300px; }
+.detail-inner { width: 300px; padding: 18px; overflow-y: auto; height: 100%; }
+.detail-inner::-webkit-scrollbar { width: 3px; }
+.detail-inner::-webkit-scrollbar-thumb { background: var(--muted); border-radius: 2px; }
+.detail-header { margin-bottom: 14px; position: relative; padding-right: 28px; }
+.detail-close-btn {
+  position: absolute; top: 0; right: 0; width: 24px; height: 24px;
+  background: transparent; border: 1px solid var(--border); border-radius: 50%;
+  color: var(--text2); cursor: pointer; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+}
+.detail-oem { font-family: var(--font-d); font-size: 22px; font-weight: 700; letter-spacing: 1px; color: var(--text); }
+.detail-tech-line { margin-top: 4px; display: flex; align-items: center; gap: 6px; }
+.detail-tech-sep { color: var(--muted); font-size: 14px; }
+.detail-tech { font-family: var(--font-m); font-size: 11px; color: var(--cyan2); }
+.detail-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin-bottom: 14px; }
+.detail-label { font-family: var(--font-m); font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.detail-val { font-size: 13px; color: var(--text); }
+.detail-section { margin-bottom: 14px; }
+.detail-section-title { font-family: var(--font-d); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text2); margin-bottom: 8px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+.detail-desc { font-size: 13px; color: var(--text2); line-height: 1.7; }
+.detail-source { font-size: 11px; color: var(--muted); margin-top: 6px; }
+.detail-source-label { font-family: var(--font-m); font-weight: 600; margin-right: 4px; }
+.detail-assessment-block { padding: 12px; background: rgba(0,200,255,0.04); border: 1px solid var(--border-hi); border-radius: 4px; }
+.detail-assessment-title { font-family: var(--font-d); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan2); margin-bottom: 8px; }
+.detail-assessment-text { font-size: 12px; color: var(--text2); line-height: 1.7; margin-bottom: 10px; }
+.detail-assessment-actions { display: flex; gap: 8px; }
+.detail-action-btn { font-family: var(--font-d); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 6px 12px; border-radius: 3px; cursor: pointer; }
+.detail-action-opportunity { background: rgba(0,229,160,0.08); border: 1px solid rgba(0,229,160,0.35); color: var(--opp); }
+.detail-action-monitor { background: rgba(255,184,48,0.06); border: 1px solid rgba(255,184,48,0.3); color: var(--watch); }
+
+/* ─── Run overlay ─── */
+.run-overlay {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(2,11,24,0.85); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeIn 0.2s;
+}
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+.run-modal {
+  background: var(--surface); border: 1px solid var(--border-hi);
+  border-radius: 6px; padding: 28px; width: 440px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.run-modal-title {
+  font-family: var(--font-d); font-size: 18px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--text);
+  display: flex; align-items: center; gap: 10px;
+}
+.spinner {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid rgba(0,229,160,0.2); border-top-color: var(--opp);
+  animation: spin 0.8s linear infinite; flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.run-steps { display: flex; flex-direction: column; gap: 8px; }
+.run-step { display: flex; align-items: center; gap: 10px; }
+.run-step-icon { width: 24px; font-size: 14px; text-align: center; }
+.run-step-label { font-family: var(--font-m); font-size: 11px; color: var(--text2); flex: 1; }
+.run-step-result { font-family: var(--font-m); font-size: 10px; color: var(--opp); }
+.run-step.done .run-step-label { color: var(--text); }
+.run-result {
+  padding: 12px; background: rgba(0,229,160,0.06); border: 1px solid rgba(0,229,160,0.3); border-radius: 4px;
+  font-family: var(--font-d); font-size: 14px; font-weight: 600; letter-spacing: 1px; color: var(--opp);
+  text-align: center;
+}
+
+/* Type badge (in pending items) */
+.type-badge-small {
+  display: inline-block; font-family: var(--font-m); font-size: 8px; letter-spacing: 0.5px;
+  padding: 2px 5px; border: 1px solid var(--border); border-radius: 2px; color: var(--text2);
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="scanlines"></div>
+
+<div id="app">
+
+  <!-- ─── NAV — replica exacte de MobilitySignalView.vue ─── -->
+  <nav>
+    <div class="nav-logo">
+      <div class="pulse-dot"></div>
+      <div>
+        <div class="logo-text">MOBILITYSIGNAL SIGNAL</div>
+        <div class="logo-sub">INTELLIGENCE DASHBOARD · LIVE</div>
+      </div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab">Signal Feed<span class="nav-count">20</span></button>
+      <button class="nav-tab active">Partnership Tracker<span class="nav-count">41</span></button>
+      <button class="nav-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;color:var(--cyan2)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        AI Brief Generator
+      </button>
+      <button class="nav-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;color:var(--cyan2)"><circle cx="12" cy="12" r="2.5"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2M7.05 7.05l1.42 1.42M15.54 15.54l1.42 1.42M7.05 16.95l1.42-1.42M15.54 8.46l1.42-1.42"/></svg>
+        Intelligence Agent
+      </button>
+    </div>
+    <div class="nav-right">
+      <button class="btn-pres">Presentation</button>
+      <div class="root-badge">BUILT BY root_</div>
+      <button class="btn-settings">⚙</button>
+    </div>
+  </nav>
+
+  <!-- ─── Panel 2 ─── -->
+  <div class="panel">
+    <section class="panel-tracker-root">
+
+      <header class="p2-header">
+        <div class="p2-title-row">
+          <h1 class="panel-title">Partnership <span>Tracker</span></h1>
+          <button class="info-btn" title="Data sources">i</button>
+          <span class="panel-sub">OEM × AI partnerships — 2024–2026</span>
+        </div>
+
+        <!-- Source badge — cliquable pour ouvrir la config data source -->
+        <span class="source-badge auto-agent" id="sourceBadge" onclick="toggleSidebar()">
+          <span class="source-badge-dot"></span>
+          AUTO · AGENT
+        </span>
+
+        <div class="p2-stats">
+          <div class="p2-stat"><span class="n">41</span><span class="l">Partnerships</span></div>
+          <div class="p2-stat"><span class="n">14</span><span class="l">OEMs</span></div>
+          <div class="p2-stat"><span class="n">18</span><span class="l">Tech partners</span></div>
+          <div class="p2-stat"><span class="n">7</span><span class="l">2026 deals</span></div>
+        </div>
+
+        <div class="p2-filters">
+          <div class="p2-filters-pills">
+            <div class="filter-group">
+              <span class="filter-group-label">REGION</span>
+              <button class="filter-btn active">All</button>
+              <button class="filter-btn">Europe</button>
+              <button class="filter-btn">North America</button>
+              <button class="filter-btn">China</button>
+            </div>
+            <div class="filter-group">
+              <span class="filter-group-label">STATUS</span>
+              <button class="filter-btn active">Active</button>
+              <button class="filter-btn">Announced</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="p2-body">
+
+        <!-- ─── LEFT SIDEBAR: Data Source config ─── -->
+        <aside class="p2-sidebar" id="p2sidebar">
+
+          <!-- Mode selector -->
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">Data Source</div>
+            <div class="mode-tabs">
+              <button class="mode-tab" id="tabManual" onclick="switchMode('manual')">Manual</button>
+              <button class="mode-tab active" id="tabAgent" onclick="switchMode('agent')">Agent</button>
+            </div>
+
+            <!-- MANUAL content -->
+            <div id="manualContent" style="display:none">
+              <div class="sub-tabs">
+                <button class="sub-tab active" id="subJson" onclick="switchSub('json')">JSON</button>
+                <button class="sub-tab" id="subDocs" onclick="switchSub('docs')">Google Docs</button>
+              </div>
+
+              <!-- JSON sub-tab -->
+              <div id="jsonContent">
+                <div class="drop-zone">
+                  <div class="drop-zone-icon">📄</div>
+                  <div class="drop-zone-text">Drop partnerships.json or click to upload</div>
+                </div>
+                <div class="form-label" style="margin-bottom:5px;margin-top:-2px;font-size:9px;color:var(--text2);">or paste JSON</div>
+                <textarea class="form-textarea" placeholder='[{"oem":"Volkswagen","techPartner":"OpenAI",...}]'></textarea>
+                <button class="btn-primary">Import Partnerships →</button>
+              </div>
+
+              <!-- Google Docs sub-tab -->
+              <div id="docsContent" style="display:none">
+                <div style="font-family:var(--font-m);font-size:9px;color:var(--text2);line-height:1.6;margin-bottom:10px;">
+                  Connect a Google Sheet. Columns must match the schema: <span style="color:var(--cyan2)">oem, techPartner, type, region, year, status, description, signal.</span>
+                </div>
+                <label class="form-label">Google Docs / Sheets URL</label>
+                <input class="form-input" type="text" placeholder="https://docs.google.com/spreadsheets/d/...">
+                <label class="form-label">Sync frequency</label>
+                <select class="form-select">
+                  <option>Manual (on-demand)</option>
+                  <option>Every 24h</option>
+                  <option>Every 12h</option>
+                </select>
+                <div class="schema-preview">
+                  <span class="key">oem:</span> <span class="val">"Volkswagen"</span><br>
+                  <span class="key">techPartner:</span> <span class="val">"OpenAI"</span><br>
+                  <span class="key">type:</span> <span class="val">"Voice AI"</span><br>
+                  <span class="key">region:</span> <span class="val">"Europe"</span><br>
+                  <span class="key">year:</span> <span class="val">2024</span><br>
+                  <span class="key">status:</span> <span class="val">"Active"</span>
+                </div>
+                <button class="btn-primary">Connect &amp; Sync →</button>
+              </div>
+            </div>
+
+            <!-- AGENT content -->
+            <div id="agentContent">
+              <!-- Toggle enrichment on/off -->
+              <div class="agent-status-card">
+                <div class="agent-status-info">
+                  <div class="title">Auto-enrichment</div>
+                  <div class="sub">+7 added last run</div>
+                </div>
+                <label class="toggle">
+                  <input type="checkbox" checked>
+                  <div class="toggle-track"></div>
+                  <div class="toggle-thumb"></div>
+                </label>
+              </div>
+
+              <!-- Last run stats -->
+              <div class="form-label" style="margin-bottom:6px;">Last run · Mon 03 Mar · 07:30</div>
+              <div class="run-stats">
+                <div class="run-stat"><div class="n green">+7</div><div class="l">New partnerships</div></div>
+                <div class="run-stat"><div class="n">41</div><div class="l">Total in DB</div></div>
+                <div class="run-stat"><div class="n">28</div><div class="l">Articles scanned</div></div>
+                <div class="run-stat"><div class="n red">3</div><div class="l">Rejected</div></div>
+              </div>
+
+              <!-- Config -->
+              <div class="form-label" style="margin-bottom:8px;">Configuration</div>
+              <div class="config-row">
+                <span class="config-row-label">Schedule</span>
+                <select class="config-select"><option>Mon 07:30</option><option>Daily 08:00</option></select>
+              </div>
+              <div class="config-row">
+                <span class="config-row-label">Lookback</span>
+                <select class="config-select"><option>7 days</option><option>14 days</option></select>
+              </div>
+              <div class="config-row" style="margin-bottom:12px;">
+                <span class="config-row-label">LLM provider</span>
+                <select class="config-select claude"><option>Claude</option><option>OpenAI</option></select>
+              </div>
+
+              <!-- Review mode -->
+              <div class="review-mode-row">
+                <input type="checkbox" id="reviewMode" checked>
+                <div>
+                  <div class="review-label">Review mode</div>
+                  <div class="review-sub">Require manual approval before adding to Panel 2</div>
+                </div>
+              </div>
+
+              <!-- Pending approvals (visible quand review mode ON) -->
+              <div id="pendingSection">
+                <div class="pending-header">
+                  Pending approval <span class="pending-count">2</span>
+                </div>
+                <div class="pending-item">
+                  <div class="pending-item-header">
+                    <span class="pending-oem">Renault</span>
+                    <span class="pending-tech">× Mistral AI</span>
+                    <span class="type-badge-small">GenAI</span>
+                  </div>
+                  <div class="pending-meta">Source: TechCrunch · Mar 2026</div>
+                  <div class="pending-actions">
+                    <button class="btn-approve">✓ Approve</button>
+                    <button class="btn-reject">✕</button>
+                  </div>
+                </div>
+                <div class="pending-item">
+                  <div class="pending-item-header">
+                    <span class="pending-oem">Kia</span>
+                    <span class="pending-tech">× Anthropic</span>
+                    <span class="type-badge-small">Voice AI</span>
+                  </div>
+                  <div class="pending-meta">Source: Reuters · Feb 2026</div>
+                  <div class="pending-actions">
+                    <button class="btn-approve">✓ Approve</button>
+                    <button class="btn-reject">✕</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Run now -->
+              <button class="btn-run" onclick="showRunOverlay()">
+                ⚡ RUN ENRICHMENT NOW
+              </button>
+            </div>
+          </div>
+
+          <!-- Type filters -->
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">Filter by Type</div>
+            <div class="type-filter-list">
+              <div class="type-filter-row"><span class="type-filter-name">All types</span><span class="type-filter-count">41</span></div>
+              <div class="type-filter-row active"><span class="type-filter-name">Voice AI</span><span class="type-filter-count">7</span></div>
+              <div class="type-filter-row"><span class="type-filter-name">GenAI</span><span class="type-filter-count">6</span></div>
+              <div class="type-filter-row"><span class="type-filter-name">ADAS</span><span class="type-filter-count">6</span></div>
+              <div class="type-filter-row"><span class="type-filter-name">Autonomous</span><span class="type-filter-count">7</span></div>
+              <div class="type-filter-row"><span class="type-filter-name">AI Chip</span><span class="type-filter-count">4</span></div>
+              <div class="type-filter-row"><span class="type-filter-name">AI Platform</span><span class="type-filter-count">8</span></div>
+              <div class="type-filter-row"><span class="type-filter-name">AI Manufacturing</span><span class="type-filter-count">3</span></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ─── Table ─── -->
+        <div class="tracker-table">
+          <table>
+            <thead>
+              <tr>
+                <th>OEM</th><th>Tech Partner</th><th>Type</th>
+                <th>Region</th><th>Year</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="td-oem">Volkswagen</td><td class="td-tech">OpenAI</td><td class="td-type">Voice AI</td><td>Europe</td><td>2024</td><td><span class="status-badge status-Active">Active</span></td></tr>
+              <tr><td class="td-oem">Volkswagen</td><td class="td-tech">AWS</td><td class="td-type">AI Platform</td><td>Europe</td><td>2025</td><td><span class="status-badge status-Active">Active</span></td></tr>
+              <tr class="selected"><td class="td-oem">Stellantis</td><td class="td-tech">Mistral AI</td><td class="td-type">GenAI</td><td>Europe</td><td>2025</td><td><span class="status-badge status-Active">Active</span></td></tr>
+              <tr><td class="td-oem">Toyota</td><td class="td-tech">Waymo</td><td class="td-type">Autonomous</td><td>North America</td><td>2025</td><td><span class="status-badge status-Pilot">Pilot</span></td></tr>
+              <tr><td class="td-oem">BMW</td><td class="td-tech">NVIDIA</td><td class="td-type">AI Chip</td><td>Global</td><td>2024</td><td><span class="status-badge status-Active">Active</span></td></tr>
+              <tr><td class="td-oem">Mercedes-Benz</td><td class="td-tech">Google</td><td class="td-type">Voice AI</td><td>Global</td><td>2024</td><td><span class="status-badge status-Active">Active</span></td></tr>
+              <tr><td class="td-oem">GM</td><td class="td-tech">Microsoft</td><td class="td-type">GenAI</td><td>North America</td><td>2024</td><td><span class="status-badge status-Active">Active</span></td></tr>
+              <tr><td class="td-oem">Hyundai</td><td class="td-tech">NVIDIA</td><td class="td-type">ADAS</td><td>Asia Pacific</td><td>2024</td><td><span class="status-badge status-Active">Active</span></td></tr>
+              <!-- Auto-enriched rows -->
+              <tr><td class="td-oem"><span class="auto-dot" title="Auto-enriched by agent"></span>BMW</td><td class="td-tech">Google DeepMind</td><td class="td-type">AI Platform</td><td>Global</td><td>2026</td><td><span class="status-badge status-Announced">Announced</span></td></tr>
+              <tr><td class="td-oem"><span class="auto-dot" title="Auto-enriched by agent"></span>Renault</td><td class="td-tech">Mistral AI</td><td class="td-type">GenAI</td><td>Europe</td><td>2026</td><td><span class="status-badge status-Announced">Announced</span></td></tr>
+              <tr><td class="td-oem"><span class="auto-dot" title="Auto-enriched by agent"></span>Stellantis</td><td class="td-tech">Mistral AI</td><td class="td-type">GenAI</td><td>Europe</td><td>2026</td><td><span class="status-badge status-Expanded">Expanded</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ─── Detail panel (right) ─── -->
+        <aside class="detail-panel open" aria-label="Partnership detail">
+          <div class="detail-inner">
+            <div class="detail-header">
+              <button class="detail-close-btn">×</button>
+              <h2 class="detail-oem">Stellantis</h2>
+              <p class="detail-tech-line">
+                <span class="detail-tech-sep">×</span>
+                <span class="detail-tech">Mistral AI</span>
+              </p>
+            </div>
+            <div class="detail-meta-grid">
+              <div><div class="detail-label">TYPE</div><div class="detail-val">GenAI</div></div>
+              <div><div class="detail-label">REGION</div><div class="detail-val">Europe</div></div>
+              <div><div class="detail-label">SINCE</div><div class="detail-val">2025</div></div>
+              <div><div class="detail-label">STATUS</div><div class="detail-val"><span class="status-badge status-Active">Active</span></div></div>
+            </div>
+            <section class="detail-section">
+              <h3 class="detail-section-title">PARTNERSHIP OVERVIEW</h3>
+              <p class="detail-desc">Stellantis integrates Mistral AI's Le Chat model as in-vehicle AI assistant across its brands. First major European OEM to adopt a European-sovereign LLM, announced Oct 2025.</p>
+              <p class="detail-source"><span class="detail-source-label">Source:</span> Reuters, Oct 2025</p>
+            </section>
+            <section class="detail-assessment-block">
+              <h3 class="detail-assessment-title">MOBILITYSIGNAL SIGNAL ASSESSMENT</h3>
+              <p class="detail-assessment-text">Establishes Mistral AI as a credible in-vehicle LLM alternative to OpenAI. Strategic signal for European AI sovereignty in automotive — watch for PSA/Fiat brand rollout.</p>
+              <div class="detail-assessment-actions">
+                <button class="detail-action-btn detail-action-opportunity">Opportunity</button>
+                <button class="detail-action-btn detail-action-monitor">Monitor</button>
+              </div>
+            </section>
+          </div>
+        </aside>
+
+      </main>
+    </section>
+  </div>
+
+</div><!-- #app -->
+
+<!-- ─── Run overlay ─── -->
+<div class="run-overlay" id="runOverlay" style="display:none" onclick="hideRunOverlay()">
+  <div class="run-modal" onclick="event.stopPropagation()">
+    <div class="run-modal-title">
+      <div class="spinner"></div>
+      Partnership Enrichment Agent
+    </div>
+    <div class="run-steps">
+      <div class="run-step done"><div class="run-step-icon">📡</div><div class="run-step-label">Fetching articles</div><div class="run-step-result">34 articles</div></div>
+      <div class="run-step done"><div class="run-step-icon">🗓</div><div class="run-step-label">Filter by date (7d)</div><div class="run-step-result">12 recent</div></div>
+      <div class="run-step done"><div class="run-step-icon">⚡</div><div class="run-step-label">Claude extraction</div><div class="run-step-result">12 → 9 valid</div></div>
+      <div class="run-step done"><div class="run-step-icon">✔</div><div class="run-step-label">Validate schema</div><div class="run-step-result">9 valid</div></div>
+      <div class="run-step done"><div class="run-step-icon">🔁</div><div class="run-step-label">Deduplicate</div><div class="run-step-result">7 new</div></div>
+      <div class="run-step done"><div class="run-step-icon">💾</div><div class="run-step-label">Save to DB</div><div class="run-step-result">+7 saved</div></div>
+    </div>
+    <div class="run-result">✓ Run complete — +7 partnerships added to Panel 2</div>
+    <div style="text-align:right"><button class="btn-primary" style="width:auto;padding:8px 20px;" onclick="hideRunOverlay()">Close</button></div>
+  </div>
+</div>
+
+<!-- Légende -->
+<div style="position:fixed;bottom:10px;left:270px;z-index:10;display:flex;align-items:center;gap:6px;font-family:var(--font-m);font-size:9px;color:var(--text2);letter-spacing:1px;pointer-events:none;">
+  <span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--opp);"></span>
+  AUTO-ENRICHED BY AGENT
+</div>
+
+<script>
+/* Canvas particles — exact de MobilitySignalView.vue */
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+let particles = [], W = 0, H = 0;
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+  particles = [];
+  const count = Math.floor((W * H) / 14000);
+  for (let i = 0; i < count; i++) {
+    particles.push({ x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-0.5)*0.3, vy: (Math.random()-0.5)*0.3, r: Math.random()*1.5+0.5, a: Math.random()*0.6+0.1 });
+  }
+}
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i];
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(0,200,255,${p.a})`; ctx.fill();
+    for (let j = i + 1; j < particles.length; j++) {
+      const q = particles[j];
+      const dx = p.x-q.x, dy = p.y-q.y, dist = Math.sqrt(dx*dx+dy*dy);
+      if (dist < 120) {
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+        ctx.strokeStyle = `rgba(0,200,255,${0.08*(1-dist/120)})`; ctx.lineWidth = 0.5; ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(draw);
+}
+window.addEventListener('resize', resize);
+resize(); draw();
+
+/* UI interactions */
+function switchMode(mode) {
+  document.getElementById('tabManual').classList.toggle('active', mode === 'manual');
+  document.getElementById('tabAgent').classList.toggle('active', mode === 'agent');
+  document.getElementById('manualContent').style.display = mode === 'manual' ? 'block' : 'none';
+  document.getElementById('agentContent').style.display = mode === 'agent' ? 'block' : 'none';
+  const badge = document.getElementById('sourceBadge');
+  badge.className = 'source-badge ' + (mode === 'agent' ? 'auto-agent' : 'manual-json');
+  badge.innerHTML = '<span class="source-badge-dot"></span>' + (mode === 'agent' ? 'AUTO · AGENT' : 'MANUAL · JSON');
+}
+function switchSub(sub) {
+  document.getElementById('subJson').classList.toggle('active', sub === 'json');
+  document.getElementById('subDocs').classList.toggle('active', sub === 'docs');
+  document.getElementById('jsonContent').style.display = sub === 'json' ? 'block' : 'none';
+  document.getElementById('docsContent').style.display = sub === 'docs' ? 'block' : 'none';
+}
+function showRunOverlay() { document.getElementById('runOverlay').style.display = 'flex'; }
+function hideRunOverlay() { document.getElementById('runOverlay').style.display = 'none'; }
+</script>
+</body>
+</html>

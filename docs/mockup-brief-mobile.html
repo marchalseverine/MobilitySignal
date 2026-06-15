@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>Mockup — AI Brief Generator · Mobile</title>
+<style>
+  /* ── Tokens ── */
+  :root {
+    --bg: #06090f;
+    --surface: #0d1420;
+    --surface2: #111c2e;
+    --border: rgba(255,255,255,0.08);
+    --border-hi: rgba(255,255,255,0.18);
+    --cyan: #00e5ff;
+    --cyan2: #00aacc;
+    --text1: #e8f0f8;
+    --text2: rgba(200,220,240,0.55);
+    --opp: #00ffa3;
+    --threat: #ff4b6e;
+    --watch: #ffbb00;
+    --font-d: 'Rajdhani', sans-serif;
+    --font-m: 'Space Mono', monospace;
+    --font-b: 'DM Sans', sans-serif;
+  }
+
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #1a1a2e;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 16px;
+    min-height: 100vh;
+    font-family: var(--font-b);
+    color: var(--text1);
+  }
+
+  /* ── Device frame ── */
+  .device {
+    width: 375px;
+    background: var(--bg);
+    border-radius: 24px;
+    border: 2px solid rgba(0,229,255,0.2);
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(0,229,255,0.08), 0 24px 60px rgba(0,0,0,0.6);
+    position: relative;
+  }
+
+  .device-label {
+    text-align: center;
+    font-family: var(--font-m);
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: rgba(0,229,255,0.5);
+    padding: 8px 0 0;
+    text-transform: uppercase;
+  }
+
+  /* ── Nav bar ── */
+  .nav {
+    background: rgba(6,9,15,0.97);
+    border-bottom: 1px solid var(--border);
+    padding: 0 12px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .nav-logo-text {
+    font-family: var(--font-d);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    text-transform: uppercase;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    font-family: var(--font-m);
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text2);
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0 10px;
+    height: 48px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+  .nav-tab.active {
+    color: var(--cyan);
+    border-bottom-color: var(--cyan);
+  }
+
+  /* ── Panel container ── */
+  .panel {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 80px);
+    max-height: 780px;
+    overflow: hidden;
+    position: relative;
+    background: var(--bg);
+  }
+
+  /* ── Panel header ── */
+  .panel-header {
+    padding: 14px 14px 0;
+    flex-shrink: 0;
+    background: var(--bg);
+  }
+
+  .panel-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .panel-title {
+    font-family: var(--font-d);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text1);
+    line-height: 1;
+  }
+  .panel-title span { color: var(--cyan); }
+
+  /* ── Step bar ── */
+  .step-bar {
+    display: flex;
+    gap: 0;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .step {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 8px;
+    background: var(--surface);
+    font-family: var(--font-m);
+    font-size: 8px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text2);
+    border-right: 1px solid var(--border);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .step:last-child { border-right: none; }
+  .step.active { color: var(--cyan); background: rgba(0,229,255,0.06); }
+  .step.done { color: var(--opp); }
+
+  .step-num {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--border-hi);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7px;
+    flex-shrink: 0;
+  }
+  .step.active .step-num { background: var(--cyan); color: #000; }
+  .step.done .step-num { background: var(--opp); color: #000; }
+
+  /* ═══════════════════════════════════════
+     FILTER BAR — NOUVELLE ORGANISATION
+  ═══════════════════════════════════════ */
+  .filter-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  /* Section 1 — Recherche + filtres CATEGORY + IMPACT */
+  .filter-section--filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  /* Search occupe les 2 colonnes */
+  .filter-search-wrap {
+    grid-column: 1 / -1;
+    position: relative;
+  }
+
+  .filter-search-wrap input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border-hi);
+    border-radius: 4px;
+    color: var(--text1);
+    font-family: var(--font-b);
+    font-size: 13px;
+    padding: 7px 10px 7px 30px;
+    outline: none;
+    height: 36px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text2);
+    font-size: 12px;
+    pointer-events: none;
+  }
+
+  /* Colonne filtres — label + pills scrollables */
+  .filter-col {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .filter-col-label {
+    font-family: var(--font-m);
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text2);
+  }
+
+  .filter-pills {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+  }
+  .filter-pills::-webkit-scrollbar { display: none; }
+
+  .pill {
+    font-family: var(--font-m);
+    font-size: 8px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--border-hi);
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .pill.active {
+    background: rgba(0,229,255,0.12);
+    border-color: var(--cyan2);
+    color: var(--cyan);
+  }
+  .pill.opp.active { background: rgba(0,255,163,0.12); border-color: var(--opp); color: var(--opp); }
+  .pill.threat.active { background: rgba(255,75,110,0.12); border-color: var(--threat); color: var(--threat); }
+
+  /* Divider */
+  .filter-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 -12px;
+  }
+
+  /* Section 2 — Sélection + actions (ligne unique compacte) */
+  .filter-section--selection {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .selection-info {
+    font-family: var(--font-m);
+    font-size: 9px;
+    letter-spacing: 0.5px;
+    color: var(--text2);
+  }
+  .selection-info strong { color: var(--cyan); }
+
+  .selection-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .btn-xs {
+    font-family: var(--font-m);
+    font-size: 8px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    border: 1px solid var(--border-hi);
+    background: transparent;
+    color: var(--text2);
+  }
+  .btn-xs.primary {
+    border-color: rgba(0,229,255,0.3);
+    color: var(--cyan2);
+    background: rgba(0,229,255,0.07);
+  }
+
+  /* Section 3 — API : provider (ligne 1) + key + save (ligne 2) */
+  .filter-section--api {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .provider-select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border-hi);
+    border-radius: 4px;
+    color: var(--text2);
+    font-family: var(--font-m);
+    font-size: 10px;
+    padding: 0 10px;
+    height: 36px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%230ac' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 28px;
+  }
+
+  .api-key-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .api-key-input {
+    flex: 1;
+    min-width: 0;
+    background: var(--surface2);
+    border: 1px solid var(--border-hi);
+    border-radius: 4px;
+    color: var(--text2);
+    font-family: var(--font-m);
+    font-size: 10px;
+    padding: 0 10px;
+    height: 36px;
+    outline: none;
+    letter-spacing: 1px;
+  }
+
+  .btn-save {
+    flex-shrink: 0;
+    font-family: var(--font-m);
+    font-size: 9px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 0 12px;
+    height: 36px;
+    border-radius: 4px;
+    background: rgba(0,229,255,0.1);
+    border: 1px solid rgba(0,229,255,0.3);
+    color: var(--cyan2);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* ── Signal list ── */
+  .signal-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 12px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0,229,255,0.15) transparent;
+  }
+
+  .signal-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .signal-card.selected { border-color: rgba(0,229,255,0.35); background: rgba(0,229,255,0.04); }
+  .signal-card.selected .card-check { background: var(--cyan); border-color: var(--cyan); color: #000; }
+
+  .card-check {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    border: 1px solid var(--border-hi);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: transparent;
+  }
+
+  .card-body { flex: 1; min-width: 0; }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+
+  .cat-badge {
+    font-family: var(--font-m);
+    font-size: 7px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 2px;
+  }
+  .cat-opp { background: rgba(0,255,163,0.1); color: var(--opp); }
+  .cat-threat { background: rgba(255,75,110,0.1); color: var(--threat); }
+  .cat-watch { background: rgba(255,187,0,0.1); color: var(--watch); }
+
+  .impact-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .imp-high { background: var(--threat); }
+  .imp-med { background: var(--watch); }
+  .imp-low { background: var(--text2); }
+
+  .card-date {
+    font-family: var(--font-m);
+    font-size: 8px;
+    color: var(--text2);
+    margin-left: auto;
+  }
+
+  .card-title {
+    font-family: var(--font-b);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text1);
+    line-height: 1.4;
+    margin-bottom: 3px;
+  }
+
+  .card-source {
+    font-family: var(--font-m);
+    font-size: 8px;
+    color: var(--text2);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── Generate tray (bottom fixed) ── */
+  .generate-tray {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(6,9,15,0.97);
+    border-top: 1px solid var(--border-hi);
+    padding: 10px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 10;
+  }
+
+  .tray-row-1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tray-count {
+    font-family: var(--font-m);
+    font-size: 10px;
+    color: var(--text2);
+    flex-shrink: 0;
+  }
+  .tray-count strong { color: var(--cyan); }
+
+  .btn-generate {
+    flex: 1;
+    height: 38px;
+    background: var(--cyan);
+    border: none;
+    border-radius: 5px;
+    color: #000;
+    font-family: var(--font-m);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .tray-row-2 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tray-row-2::-webkit-scrollbar { display: none; }
+
+  .tray-chip {
+    font-family: var(--font-m);
+    font-size: 8px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 3px 7px;
+    border-radius: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .chip-opp { background: rgba(0,255,163,0.1); color: var(--opp); }
+  .chip-threat { background: rgba(255,75,110,0.1); color: var(--threat); }
+  .chip-watch { background: rgba(255,187,0,0.1); color: var(--watch); }
+
+  .tray-sep {
+    color: var(--border-hi);
+    font-size: 10px;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .btn-tray-xs {
+    font-family: var(--font-m);
+    font-size: 8px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text2);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 3px 0;
+  }
+
+  /* ── Annotations (explication du mockup) ── */
+  .annotation {
+    background: rgba(0,229,255,0.07);
+    border-left: 2px solid var(--cyan2);
+    border-radius: 0 4px 4px 0;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-family: var(--font-b);
+    color: var(--text2);
+    line-height: 1.5;
+    margin: 8px 0;
+  }
+  .annotation strong { color: var(--cyan); }
+
+  /* ── Layout côte à côte ── */
+  .layout {
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .col-label {
+    font-family: var(--font-m);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+  }
+
+  .badge-current {
+    background: rgba(255,75,110,0.15);
+    border: 1px solid rgba(255,75,110,0.4);
+    color: #ff4b6e;
+    font-family: var(--font-m);
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  .badge-proposed {
+    background: rgba(0,255,163,0.12);
+    border: 1px solid rgba(0,255,163,0.4);
+    color: var(--opp);
+    font-family: var(--font-m);
+    font-size: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  h1 {
+    font-family: var(--font-d);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text1);
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    font-family: var(--font-m);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text2);
+    text-align: center;
+    margin-bottom: 32px;
+  }
+</style>
+</head>
+<body>
+
+<div style="width:100%;max-width:900px">
+  <h1>AI Brief Generator</h1>
+  <div class="subtitle">Mobile layout — Validation mockup · 375px</div>
+
+  <div class="layout">
+
+    <!-- ═══════════════════════ AVANT ═══════════════════════ -->
+    <div class="col">
+      <div class="col-label">Situation actuelle</div>
+      <span class="badge-current">Trop chargé</span>
+
+      <div class="device">
+        <div class="device-label">375px</div>
+        <!-- Nav -->
+        <div class="nav">
+          <div class="nav-logo-text">MobilitySignal</div>
+          <div class="nav-tabs">
+            <button class="nav-tab">Signal</button>
+            <button class="nav-tab">Tracker</button>
+            <button class="nav-tab active">Brief</button>
+            <button class="nav-tab">Agent</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <!-- Header -->
+          <div class="panel-header">
+            <div class="panel-title-row">
+              <div class="panel-title">AI <span>Brief</span></div>
+            </div>
+            <!-- Step bar compact -->
+            <div class="step-bar">
+              <div class="step active"><div class="step-num">1</div> Filter</div>
+              <div class="step"><div class="step-num">2</div> Select</div>
+              <div class="step"><div class="step-num">3</div> Generate</div>
+            </div>
+          </div>
+
+          <!-- Filter bar ACTUEL = tout empilé verticalement -->
+          <div class="filter-bar" style="gap:12px">
+            <!-- Search -->
+            <div class="filter-search-wrap" style="grid-column:unset">
+              <span class="search-icon">🔍</span>
+              <input type="text" placeholder="Search signals…">
+            </div>
+            <!-- CATEGORY — pleine largeur -->
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <div class="filter-col-label">Category</div>
+              <div class="filter-pills">
+                <button class="pill active">All</button>
+                <button class="pill opp active">Opportunity</button>
+                <button class="pill threat">Risk</button>
+                <button class="pill">Watch</button>
+              </div>
+            </div>
+            <!-- IMPACT — pleine largeur -->
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <div class="filter-col-label">Impact</div>
+              <div class="filter-pills">
+                <button class="pill active">All</button>
+                <button class="pill">High</button>
+                <button class="pill">Medium</button>
+                <button class="pill">Low</button>
+              </div>
+            </div>
+            <!-- Divider -->
+            <div class="filter-divider" style="margin:0"></div>
+            <!-- Selection row -->
+            <div class="filter-section--selection">
+              <div class="selection-info"><strong>3</strong> / 20 signals selected</div>
+              <div class="selection-actions">
+                <button class="btn-xs primary">Select all</button>
+                <button class="btn-xs">Clear</button>
+              </div>
+            </div>
+            <!-- Divider -->
+            <div class="filter-divider" style="margin:0"></div>
+            <!-- API — provider pleine largeur -->
+            <select class="provider-select">
+              <option>🤖 Claude (Anthropic)</option>
+            </select>
+            <!-- API key pleine largeur -->
+            <input class="api-key-input" style="width:100%;height:44px;background:var(--surface2);border:1px solid var(--border-hi);border-radius:4px;color:var(--text2);font-family:var(--font-m);font-size:10px;padding:0 10px;outline:none" type="text" placeholder="sk-ant-…">
+            <!-- Save pleine largeur -->
+            <button class="btn-save" style="width:100%;height:44px">Save key</button>
+          </div>
+
+          <!-- Signal list (très peu visible) -->
+          <div class="signal-list" style="padding-bottom:80px">
+            <div style="font-family:var(--font-m);font-size:9px;color:var(--text2);text-align:center;padding:8px 0">
+              ↑ Espace restant très réduit
+            </div>
+            <div class="signal-card selected">
+              <div class="card-check">✓</div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="cat-badge cat-opp">Opportunity</span>
+                  <div class="impact-dot imp-high"></div>
+                  <span class="card-date">Feb 14</span>
+                </div>
+                <div class="card-title">BYD surpasses Tesla in EV sales globally</div>
+                <div class="card-source">Reuters</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generate tray -->
+          <div class="generate-tray">
+            <div class="tray-row-1">
+              <span class="tray-count"><strong>3</strong> signals</span>
+              <button class="btn-generate">Generate brief →</button>
+            </div>
+            <div class="tray-row-2">
+              <span class="tray-chip chip-opp">2 Opp</span>
+              <span class="tray-chip chip-threat">1 Risk</span>
+              <span class="tray-sep">|</span>
+              <button class="btn-tray-xs">Select all</button>
+              <button class="btn-tray-xs">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="annotation" style="max-width:375px">
+        <strong>Problème :</strong> Filter bar ~420px de hauteur. Il ne reste presque plus d'espace pour les signaux. L'utilisateur doit scroller avant même de voir le contenu.
+      </div>
+    </div>
+
+    <!-- ═══════════════════════ APRÈS ═══════════════════════ -->
+    <div class="col">
+      <div class="col-label">Proposition</div>
+      <span class="badge-proposed">Compact &amp; lisible</span>
+
+      <div class="device">
+        <div class="device-label">375px</div>
+        <!-- Nav -->
+        <div class="nav">
+          <div class="nav-logo-text">MobilitySignal</div>
+          <div class="nav-tabs">
+            <button class="nav-tab">Signal</button>
+            <button class="nav-tab">Tracker</button>
+            <button class="nav-tab active">Brief</button>
+            <button class="nav-tab">Agent</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <!-- Header -->
+          <div class="panel-header">
+            <div class="panel-title-row">
+              <div class="panel-title">AI <span>Brief</span></div>
+            </div>
+            <div class="step-bar">
+              <div class="step active"><div class="step-num">1</div> Filter</div>
+              <div class="step"><div class="step-num">2</div> Select</div>
+              <div class="step"><div class="step-num">3</div> Generate</div>
+            </div>
+          </div>
+
+          <!-- Filter bar NOUVEAU = compact -->
+          <div class="filter-bar">
+
+            <!-- Row 1 : Search pleine largeur -->
+            <!-- Row 2 : CATEGORY + IMPACT côte à côte -->
+            <div class="filter-section--filters">
+              <div class="filter-search-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Search signals…">
+              </div>
+              <!-- CATEGORY col gauche -->
+              <div class="filter-col">
+                <div class="filter-col-label">Category</div>
+                <div class="filter-pills">
+                  <button class="pill active">All</button>
+                  <button class="pill opp">Opp.</button>
+                  <button class="pill threat">Risk</button>
+                  <button class="pill">Watch</button>
+                </div>
+              </div>
+              <!-- IMPACT col droite -->
+              <div class="filter-col">
+                <div class="filter-col-label">Impact</div>
+                <div class="filter-pills">
+                  <button class="pill active">All</button>
+                  <button class="pill">High</button>
+                  <button class="pill">Med</button>
+                  <button class="pill">Low</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-divider"></div>
+
+            <!-- Row 3 : Selection summary + actions (une ligne) -->
+            <div class="filter-section--selection">
+              <div class="selection-info"><strong>3</strong> / 20 selected</div>
+              <div class="selection-actions">
+                <button class="btn-xs primary">Select all</button>
+                <button class="btn-xs">Clear</button>
+              </div>
+            </div>
+
+            <div class="filter-divider"></div>
+
+            <!-- Row 4 : API provider pleine largeur -->
+            <!-- Row 5 : Key + Save sur la même ligne -->
+            <div class="filter-section--api">
+              <select class="provider-select">
+                <option>🤖 Claude (Anthropic)</option>
+              </select>
+              <div class="api-key-row">
+                <input class="api-key-input" type="text" placeholder="sk-ant-api-key…">
+                <button class="btn-save">Save</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Signal list (bien plus d'espace) -->
+          <div class="signal-list">
+            <div class="signal-card selected">
+              <div class="card-check">✓</div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="cat-badge cat-opp">Opportunity</span>
+                  <div class="impact-dot imp-high"></div>
+                  <span class="card-date">Feb 14</span>
+                </div>
+                <div class="card-title">BYD surpasses Tesla in EV sales globally</div>
+                <div class="card-source">Reuters</div>
+              </div>
+            </div>
+            <div class="signal-card selected">
+              <div class="card-check">✓</div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="cat-badge cat-threat">Risk</span>
+                  <div class="impact-dot imp-high"></div>
+                  <span class="card-date">Feb 12</span>
+                </div>
+                <div class="card-title">EU tightens emission targets for 2026</div>
+                <div class="card-source">Financial Times</div>
+              </div>
+            </div>
+            <div class="signal-card">
+              <div class="card-check"></div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="cat-badge cat-watch">Watch</span>
+                  <div class="impact-dot imp-med"></div>
+                  <span class="card-date">Feb 10</span>
+                </div>
+                <div class="card-title">Solid-state battery breakthrough by Samsung SDI</div>
+                <div class="card-source">Bloomberg</div>
+              </div>
+            </div>
+            <div class="signal-card">
+              <div class="card-check"></div>
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="cat-badge cat-opp">Opportunity</span>
+                  <div class="impact-dot imp-med"></div>
+                  <span class="card-date">Feb 9</span>
+                </div>
+                <div class="card-title">Volkswagen doubles EV investment in MENA</div>
+                <div class="card-source">Reuters</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Generate tray -->
+          <div class="generate-tray">
+            <div class="tray-row-1">
+              <span class="tray-count"><strong>3</strong> signals</span>
+              <button class="btn-generate">Generate brief →</button>
+            </div>
+            <div class="tray-row-2">
+              <span class="tray-chip chip-opp">2 Opp</span>
+              <span class="tray-chip chip-threat">1 Risk</span>
+              <span class="tray-sep">|</span>
+              <button class="btn-tray-xs">Select all</button>
+              <button class="btn-tray-xs">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="annotation" style="max-width:375px">
+        <strong>Gains :</strong><br>
+        · <strong>CATEGORY + IMPACT</strong> côte à côte → économise ~60px<br>
+        · <strong>API Key + Save</strong> sur une ligne → économise ~44px<br>
+        · Filter bar totale : ~260px au lieu de ~420px<br>
+        · <strong>4 signaux visibles</strong> sans scroll
+      </div>
+    </div>
+
+  </div><!-- /layout -->
+
+  <!-- Notes de synthèse -->
+  <div style="max-width:800px;margin:40px auto 0;padding:20px;background:rgba(13,20,32,0.8);border:1px solid rgba(0,229,255,0.12);border-radius:8px">
+    <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(0,229,255,0.6);margin-bottom:12px">Résumé des changements CSS</div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;font-family:'DM Sans',sans-serif">
+      <thead>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.1)">
+          <th style="text-align:left;padding:6px 8px;color:rgba(255,255,255,0.5);font-weight:normal;font-size:10px;letter-spacing:1px;font-family:'Space Mono',monospace;text-transform:uppercase">Élément</th>
+          <th style="text-align:left;padding:6px 8px;color:rgba(255,255,255,0.5);font-weight:normal;font-size:10px;letter-spacing:1px;font-family:'Space Mono',monospace;text-transform:uppercase">Avant</th>
+          <th style="text-align:left;padding:6px 8px;color:rgba(255,255,255,0.5);font-weight:normal;font-size:10px;letter-spacing:1px;font-family:'Space Mono',monospace;text-transform:uppercase">Après</th>
+        </tr>
+      </thead>
+      <tbody style="color:rgba(200,220,240,0.7)">
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05)">
+          <td style="padding:7px 8px"><code style="color:#00e5ff;font-size:11px">.filter-section--filters</code></td>
+          <td style="padding:7px 8px">flex-direction: column</td>
+          <td style="padding:7px 8px;color:#00ffa3">display: grid; grid-template-columns: 1fr 1fr</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05)">
+          <td style="padding:7px 8px"><code style="color:#00e5ff;font-size:11px">.filter-search-wrap</code></td>
+          <td style="padding:7px 8px">—</td>
+          <td style="padding:7px 8px;color:#00ffa3">grid-column: 1 / -1 (pleine largeur)</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05)">
+          <td style="padding:7px 8px"><code style="color:#00e5ff;font-size:11px">.api-key-input</code></td>
+          <td style="padding:7px 8px">width: 100% (empilé seul)</td>
+          <td style="padding:7px 8px;color:#00ffa3">flex: 1 dans .api-key-row (côte à côte avec Save)</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05)">
+          <td style="padding:7px 8px">Heights API inputs</td>
+          <td style="padding:7px 8px">44px</td>
+          <td style="padding:7px 8px;color:#00ffa3">36px</td>
+        </tr>
+        <tr>
+          <td style="padding:7px 8px">Hauteur totale filter bar</td>
+          <td style="padding:7px 8px;color:#ff4b6e">~420px</td>
+          <td style="padding:7px 8px;color:#00ffa3">~260px</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:12px;font-size:11px;color:rgba(200,220,240,0.45);font-family:'Space Mono',monospace">
+      Aucune fonctionnalité supprimée. Seule la disposition visuelle change sur mobile (&lt;768px).
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

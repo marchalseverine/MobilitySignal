@@ -1,0 +1,2 @@
+# SPA fallback : toutes les routes servent index.html pour le routeur Vue (history mode)
+/*    /index.html   200

@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MobilitySignal — Tab 3 Brief Generator Mockup (Mobile 375px)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ── Design tokens ─────────────────────────────────────────────────────── */
+  :root {
+    --bg:        #06090f;
+    --surface:   #0d1420;
+    --surface2:  #111c2e;
+    --border:    rgba(255,255,255,0.08);
+    --border-hi: rgba(255,255,255,0.18);
+    --cyan:      #00e5ff;
+    --cyan2:     #00aacc;
+    --text1:     #e8f0f8;
+    --text2:     rgba(200,220,240,0.55);
+    --opp:       #00ffa3;
+    --threat:    #ff4b6e;
+    --watch:     #ffbb00;
+  }
+
+  /* ── Page shell ────────────────────────────────────────────────────────── */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #1a1a2e;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text1);
+    padding: 40px 20px 80px;
+    min-height: 100vh;
+  }
+
+  .page-title {
+    text-align: center;
+    margin-bottom: 6px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text1);
+  }
+  .page-title span { color: var(--cyan); }
+
+  .page-subtitle {
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text2);
+    margin-bottom: 56px;
+    letter-spacing: 1px;
+  }
+
+  /* ── Layout: 3 devices side-by-side (or stacked on small screens) ─────── */
+  .devices-row {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .device-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 375px;
+  }
+
+  .device-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--cyan);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* ── Phone frame ───────────────────────────────────────────────────────── */
+  .phone {
+    width: 375px;
+    background: var(--bg);
+    border-radius: 44px;
+    border: 2px solid rgba(255,255,255,0.14);
+    box-shadow:
+      0 0 0 6px rgba(0,0,0,0.6),
+      0 32px 80px rgba(0,0,0,0.7),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+    overflow: hidden;
+    position: relative;
+    /* heights differ per device */
+  }
+
+  /* notch */
+  .phone::before {
+    content: '';
+    display: block;
+    width: 120px;
+    height: 28px;
+    background: #000;
+    border-radius: 0 0 18px 18px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+  }
+
+  .phone-inner {
+    padding: 0;
+    position: relative;
+  }
+
+  /* ── Shared nav ────────────────────────────────────────────────────────── */
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px 10px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: 2px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 2px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 3px;
+  }
+
+  .nav-tab {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    padding: 4px 7px;
+    border-radius: 6px;
+    color: var(--text2);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .nav-tab.active {
+    background: var(--cyan);
+    color: #000;
+    font-weight: 700;
+  }
+
+  /* ── Panel header ──────────────────────────────────────────────────────── */
+  .panel-header {
+    padding: 12px 16px 0;
+    background: var(--surface);
+  }
+
+  .panel-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .panel-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text1);
+  }
+  .panel-title .cyan { color: var(--cyan); }
+
+  /* ── Step bar ──────────────────────────────────────────────────────────── */
+  .step-bar {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 12px;
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--text2);
+    padding: 5px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .step-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-hi);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    flex-shrink: 0;
+  }
+
+  .step.active .step-dot {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: #000;
+    font-weight: 700;
+  }
+  .step.active { color: var(--cyan); }
+
+  .step.done .step-dot {
+    background: var(--opp);
+    border-color: var(--opp);
+    color: #000;
+  }
+  .step.done { color: var(--opp); }
+
+  .step-connector {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    min-width: 8px;
+  }
+
+  /* ── Filter bar ────────────────────────────────────────────────────────── */
+  .filter-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 16px 10px;
+  }
+
+  .filter-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 8px 0;
+  }
+
+  .search-input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    padding: 7px 10px 7px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--text2);
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  .search-wrap {
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    color: var(--text2);
+  }
+
+  .search-input-el {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    padding: 7px 10px 7px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--text1);
+  }
+
+  /* Filter grid row */
+  .filter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 2px;
+  }
+
+  .filter-col-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: var(--text2);
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+  }
+
+  .pills-scroll {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .pills-scroll::-webkit-scrollbar { display: none; }
+
+  .pill {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    border: 1px solid var(--border-hi);
+    color: var(--text2);
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+  }
+
+  .pill.active-cyan {
+    background: rgba(0,229,255,0.12);
+    border-color: var(--cyan);
+    color: var(--cyan);
+  }
+  .pill.opp { border-color: var(--opp); color: var(--opp); background: rgba(0,255,163,0.08); }
+  .pill.threat { border-color: var(--threat); color: var(--threat); background: rgba(255,75,110,0.08); }
+  .pill.watch { border-color: var(--watch); color: var(--watch); background: rgba(255,187,0,0.08); }
+
+  /* Selection summary row */
+  .sel-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+
+  .sel-count {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text1);
+  }
+  .sel-count span { color: var(--cyan); }
+
+  .btn-ghost-xs {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border-hi);
+    color: var(--text2);
+    background: transparent;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+  }
+
+  .btn-ghost-xs.cyan {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: rgba(0,229,255,0.08);
+  }
+
+  .sel-row-btns { display: flex; gap: 4px; }
+
+  /* API provider row */
+  .api-select-wrap {
+    margin-bottom: 6px;
+  }
+
+  .api-select {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--text1);
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .api-key-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .api-key-input {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-hi);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--text2);
+    letter-spacing: 1px;
+  }
+
+  .btn-save {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: rgba(0,229,255,0.15);
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* ── Signal list ───────────────────────────────────────────────────────── */
+  .signal-list {
+    padding: 8px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    background: var(--bg);
+  }
+
+  .signal-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    position: relative;
+  }
+
+  .signal-card.checked {
+    border-color: rgba(0,229,255,0.25);
+    background: rgba(0,229,255,0.04);
+  }
+
+  .signal-checkbox {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border-hi);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .signal-checkbox.checked {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: #000;
+    font-size: 10px;
+  }
+
+  .signal-body { flex: 1; min-width: 0; }
+
+  .signal-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 7px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .badge-opp  { background: rgba(0,255,163,0.15); color: var(--opp); border: 1px solid rgba(0,255,163,0.3); }
+  .badge-risk { background: rgba(255,75,110,0.15); color: var(--threat); border: 1px solid rgba(255,75,110,0.3); }
+  .badge-watch{ background: rgba(255,187,0,0.15); color: var(--watch); border: 1px solid rgba(255,187,0,0.3); }
+
+  .badge-impact {
+    font-family: 'Space Mono', monospace;
+    font-size: 7px;
+    padding: 2px 5px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+  .badge-impact.hi  { background: rgba(255,75,110,0.12); color: var(--threat); }
+  .badge-impact.med { background: rgba(255,187,0,0.12); color: var(--watch); }
+
+  .signal-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text1);
+    line-height: 1.35;
+    margin-bottom: 3px;
+  }
+
+  .signal-source {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: var(--text2);
+    letter-spacing: 0.3px;
+  }
+
+  /* ── Fixed bottom tray ─────────────────────────────────────────────────── */
+  .bottom-tray {
+    background: var(--surface);
+    border-top: 1px solid var(--border-hi);
+    padding: 10px 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tray-row1 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tray-count {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text2);
+    white-space: nowrap;
+  }
+  .tray-count span { color: var(--cyan); font-weight: 700; }
+
+  .btn-generate {
+    flex: 1;
+    background: var(--cyan);
+    color: #000;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .tray-row2 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chip {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    padding: 3px 7px;
+    border-radius: 10px;
+    letter-spacing: 0.3px;
+  }
+  .chip-opp  { background: rgba(0,255,163,0.12); color: var(--opp); border: 1px solid rgba(0,255,163,0.25); }
+  .chip-risk { background: rgba(255,75,110,0.12); color: var(--threat); border: 1px solid rgba(255,75,110,0.25); }
+
+  .tray-sep {
+    width: 1px;
+    height: 14px;
+    background: var(--border-hi);
+    margin: 0 2px;
+  }
+
+  .tray-row2-actions { margin-left: auto; display: flex; gap: 4px; }
+
+  /* ── Device 2: Loading state ───────────────────────────────────────────── */
+  .brief-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brief-topbar-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text1);
+  }
+
+  .brief-topbar-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: var(--text2);
+    letter-spacing: 0.5px;
+  }
+
+  .btn-export {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    padding: 5px 9px;
+    border-radius: 7px;
+    border: 1px solid var(--border-hi);
+    color: var(--text2);
+    background: transparent;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+  }
+
+  .brief-body {
+    padding: 14px 16px;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* shimmer */
+  @keyframes shimmer {
+    0%   { background-position: -400px 0; }
+    100% { background-position:  400px 0; }
+  }
+
+  .shimmer-block {
+    border-radius: 5px;
+    background: linear-gradient(90deg, var(--surface2) 25%, rgba(255,255,255,0.06) 50%, var(--surface2) 75%);
+    background-size: 400px 100%;
+    animation: shimmer 1.8s infinite;
+  }
+
+  .shimmer-line {
+    height: 10px;
+    margin-bottom: 7px;
+  }
+  .shimmer-line.w-full { width: 100%; }
+  .shimmer-line.w-80   { width: 80%; }
+  .shimmer-line.w-60   { width: 60%; }
+  .shimmer-line.w-90   { width: 90%; }
+  .shimmer-line.w-40   { width: 40%; }
+
+  .section-header-loading {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: rgba(0,229,255,0.35);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .generating-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 0;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .spinner {
+    width: 32px;
+    height: 32px;
+    border: 2.5px solid rgba(0,229,255,0.15);
+    border-top-color: var(--cyan);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+
+  .generating-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--cyan);
+    letter-spacing: 2px;
+  }
+
+  @keyframes blink {
+    0%,100% { opacity: 1; }
+    50%      { opacity: 0.3; }
+  }
+  .dot-blink { animation: blink 1.2s ease-in-out infinite; }
+
+  /* ── Device 3: Brief ready ─────────────────────────────────────────────── */
+  .brief-section { margin-bottom: 14px; }
+
+  .brief-section-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: var(--cyan);
+    letter-spacing: 2.5px;
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(0,229,255,0.12);
+  }
+
+  .brief-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--text1);
+    line-height: 1.6;
+    opacity: 0.88;
+  }
+
+  .signal-item-brief {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .signal-item-brief:last-child { border-bottom: none; }
+
+  .signal-item-brief-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: var(--text1);
+    line-height: 1.45;
+    flex: 1;
+  }
+
+  .btn-export-pdf {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    padding: 5px 9px;
+    border-radius: 7px;
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+    background: rgba(0,229,255,0.08);
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .step-done-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--opp);
+    color: #000;
+    font-size: 9px;
+    font-weight: 700;
+  }
+
+  /* ── Annotation block ──────────────────────────────────────────────────── */
+  .annotation {
+    background: rgba(0,229,255,0.05);
+    border: 1px solid rgba(0,229,255,0.14);
+    border-radius: 10px;
+    padding: 14px 16px;
+    width: 375px;
+  }
+
+  .annotation-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: var(--cyan);
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(0,229,255,0.12);
+  }
+
+  .annotation ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .annotation li {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: var(--text1);
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+    opacity: 0.85;
+  }
+
+  .annotation li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+    font-size: 9px;
+  }
+
+  /* Scrollable overflow for device content */
+  .phone-scroll {
+    max-height: 700px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0,229,255,0.2) transparent;
+  }
+  .phone-scroll::-webkit-scrollbar { width: 3px; }
+  .phone-scroll::-webkit-scrollbar-thumb { background: rgba(0,229,255,0.2); border-radius: 10px; }
+
+</style>
+</head>
+<body>
+
+<h1 class="page-title">AI <span>BRIEF</span> GENERATOR</h1>
+<p class="page-subtitle">Tab 3 · Mobile mockup · 375 px · Proposed layout · March 2026</p>
+
+<div class="devices-row">
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       DEVICE 1 — Step 1: Filter & Select signals
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <div class="device-col">
+    <div class="device-label">DEVICE 1 &mdash; Step 1: Filter &amp; Select</div>
+
+    <div class="phone" style="height:780px;">
+      <!-- Notch is ::before -->
+      <div class="phone-inner">
+
+        <!-- Nav -->
+        <div class="nav">
+          <div class="nav-logo">MOBILITYSIGNAL</div>
+          <div class="nav-tabs">
+            <div class="nav-tab">Signal</div>
+            <div class="nav-tab">Tracker</div>
+            <div class="nav-tab active">Brief</div>
+            <div class="nav-tab">Agent</div>
+          </div>
+        </div>
+
+        <!-- Panel header -->
+        <div class="panel-header">
+          <div class="panel-title-row">
+            <div class="panel-title">AI <span class="cyan">BRIEF</span></div>
+          </div>
+          <!-- Step bar -->
+          <div class="step-bar">
+            <div class="step active">
+              <div class="step-dot">1</div>
+              Filter
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+              <div class="step-dot">2</div>
+              Select
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+              <div class="step-dot">3</div>
+              Generate
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="filter-bar">
+
+          <!-- Row 1: Search -->
+          <div class="search-wrap">
+            <span class="search-icon">&#9906;</span>
+            <div class="search-input-el" style="padding-left:28px; color: var(--text2); font-size:12px; height:32px; display:flex; align-items:center;">Search signals…</div>
+          </div>
+
+          <!-- Row 2: Category + Impact grid -->
+          <div class="filter-grid">
+            <div>
+              <div class="filter-col-label">CATEGORY</div>
+              <div class="pills-scroll">
+                <div class="pill active-cyan">All</div>
+                <div class="pill opp">Opp</div>
+                <div class="pill threat">Risk</div>
+                <div class="pill watch">Watch</div>
+              </div>
+            </div>
+            <div>
+              <div class="filter-col-label">IMPACT</div>
+              <div class="pills-scroll">
+                <div class="pill active-cyan">All</div>
+                <div class="pill" style="color:var(--threat); border-color:var(--threat);">High</div>
+                <div class="pill" style="color:var(--watch); border-color:var(--watch);">Med</div>
+                <div class="pill">Low</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="filter-divider"></div>
+
+          <!-- Row 3: Selection summary -->
+          <div class="sel-row">
+            <div class="sel-count"><span>3</span> / 20 selected</div>
+            <div class="sel-row-btns">
+              <button class="btn-ghost-xs cyan">Select all</button>
+              <button class="btn-ghost-xs">Clear</button>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="filter-divider"></div>
+
+          <!-- Row 4: API provider select -->
+          <div class="api-select-wrap">
+            <div class="api-select" style="font-size:12px; height:32px; display:flex; align-items:center; color:var(--text1);">
+              &#129302; Claude (Anthropic)
+            </div>
+          </div>
+
+          <!-- Row 5: API key + Save -->
+          <div class="api-key-row">
+            <div class="api-key-input" style="height:32px; display:flex; align-items:center;">sk-ant-••••••••••••••••••••</div>
+            <button class="btn-save">Save</button>
+          </div>
+
+        </div>
+
+        <!-- Signal list -->
+        <div class="signal-list">
+
+          <!-- Card 1: checked, Opp / HIGH -->
+          <div class="signal-card checked">
+            <div class="signal-checkbox checked">&#10003;</div>
+            <div class="signal-body">
+              <div class="signal-meta">
+                <span class="badge badge-opp">OPP</span>
+                <span class="badge-impact hi">HIGH</span>
+              </div>
+              <div class="signal-title">BYD surpasses Tesla in global EV deliveries Q1 2026</div>
+              <div class="signal-source">Reuters &nbsp;·&nbsp; 2h ago</div>
+            </div>
+          </div>
+
+          <!-- Card 2: checked, Risk / HIGH -->
+          <div class="signal-card checked">
+            <div class="signal-checkbox checked">&#10003;</div>
+            <div class="signal-body">
+              <div class="signal-meta">
+                <span class="badge badge-risk">RISK</span>
+                <span class="badge-impact hi">HIGH</span>
+              </div>
+              <div class="signal-title">EU tightens CO₂ targets — 2030 fleet penalty doubled</div>
+              <div class="signal-source">Financial Times &nbsp;·&nbsp; 5h ago</div>
+            </div>
+          </div>
+
+          <!-- Card 3: unchecked, Watch / MED -->
+          <div class="signal-card">
+            <div class="signal-checkbox"></div>
+            <div class="signal-body">
+              <div class="signal-meta">
+                <span class="badge badge-watch">WATCH</span>
+                <span class="badge-impact med">MED</span>
+              </div>
+              <div class="signal-title">Solid-state battery milestone reached by QuantumScape</div>
+              <div class="signal-source">Bloomberg &nbsp;·&nbsp; 8h ago</div>
+            </div>
+          </div>
+
+          <!-- Card 4: unchecked, Opp / MED -->
+          <div class="signal-card">
+            <div class="signal-checkbox"></div>
+            <div class="signal-body">
+              <div class="signal-meta">
+                <span class="badge badge-opp">OPP</span>
+                <span class="badge-impact med">MED</span>
+              </div>
+              <div class="signal-title">VW doubles MENA EV investment plan to €4.2B</div>
+              <div class="signal-source">Reuters &nbsp;·&nbsp; 12h ago</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom tray (absolute) -->
+        <div class="bottom-tray" style="position:absolute; bottom:0; left:0; right:0;">
+          <!-- Row 1: count + generate -->
+          <div class="tray-row1">
+            <div class="tray-count"><span>3</span> signals</div>
+            <button class="btn-generate">Generate brief &nbsp;&#8594;</button>
+          </div>
+          <!-- Row 2: chips + actions -->
+          <div class="tray-row2">
+            <span class="chip chip-opp">2 Opp</span>
+            <span class="chip chip-risk">1 Risk</span>
+            <div class="tray-sep"></div>
+            <div class="tray-row2-actions">
+              <button class="btn-ghost-xs cyan">Select all</button>
+              <button class="btn-ghost-xs">Clear</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /phone-inner -->
+    </div><!-- /phone -->
+
+    <!-- Annotation -->
+    <div class="annotation">
+      <div class="annotation-title">DESIGN NOTES — DEVICE 1</div>
+      <ul>
+        <li>Compact 2-column filter grid replaces a single bloated row — saves ~40px vertical height.</li>
+        <li>Category pills and Impact pills are horizontally scrollable, no wrapping needed.</li>
+        <li>Selection summary + actions on one line — clear cognitive grouping.</li>
+        <li>API key row is inline (input + Save), not stacked, to save vertical space.</li>
+        <li>Bottom tray is always visible and fixed — primary CTA never hidden by scroll.</li>
+        <li>Tray row 2 duplicates Select all / Clear for quick access without scrolling up.</li>
+      </ul>
+    </div>
+
+  </div><!-- /device-col 1 -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       DEVICE 2 — Step 3: Generating (loading state)
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <div class="device-col">
+    <div class="device-label">DEVICE 2 &mdash; Step 3: Generating…</div>
+
+    <div class="phone" style="height:780px;">
+      <div class="phone-inner">
+
+        <!-- Nav -->
+        <div class="nav">
+          <div class="nav-logo">MOBILITYSIGNAL</div>
+          <div class="nav-tabs">
+            <div class="nav-tab">Signal</div>
+            <div class="nav-tab">Tracker</div>
+            <div class="nav-tab active">Brief</div>
+            <div class="nav-tab">Agent</div>
+          </div>
+        </div>
+
+        <!-- Panel header -->
+        <div class="panel-header">
+          <div class="panel-title-row">
+            <div class="panel-title">AI <span class="cyan">BRIEF</span></div>
+          </div>
+          <div class="step-bar">
+            <div class="step done">
+              <div class="step-dot">&#10003;</div>
+              Filter
+            </div>
+            <div class="step-connector" style="background:var(--opp); opacity:0.4;"></div>
+            <div class="step done">
+              <div class="step-dot">&#10003;</div>
+              Select
+            </div>
+            <div class="step-connector" style="background:var(--cyan); opacity:0.4;"></div>
+            <div class="step active">
+              <div class="step-dot">3</div>
+              Generate
+            </div>
+          </div>
+        </div>
+
+        <!-- Brief topbar -->
+        <div class="brief-topbar">
+          <div>
+            <div class="brief-topbar-title">Intelligence Brief</div>
+            <div class="brief-topbar-date">Mar 07, 2026</div>
+          </div>
+          <button class="btn-export" style="opacity:0.4; cursor:not-allowed;">&#8595; Export</button>
+        </div>
+
+        <!-- Generating indicator -->
+        <div class="generating-indicator" style="padding-top:28px; padding-bottom:20px; background:var(--bg);">
+          <div class="spinner"></div>
+          <div class="generating-text">GENERATING<span class="dot-blink">…</span></div>
+          <div style="font-family:'DM Sans',sans-serif; font-size:11px; color:var(--text2); text-align:center; max-width:260px; line-height:1.55;">
+            Analysing 3 signals with Claude. This usually takes 10–20 seconds.
+          </div>
+        </div>
+
+        <!-- Shimmer sections -->
+        <div class="brief-body">
+
+          <!-- Executive Summary shimmer -->
+          <div class="brief-section">
+            <div class="section-header-loading">EXECUTIVE SUMMARY</div>
+            <div class="shimmer-block shimmer-line w-full"></div>
+            <div class="shimmer-block shimmer-line w-90"></div>
+            <div class="shimmer-block shimmer-line w-80"></div>
+          </div>
+
+          <!-- Top 3 Signals shimmer -->
+          <div class="brief-section">
+            <div class="section-header-loading">TOP 3 SIGNALS</div>
+            <!-- Signal row shimmer 1 -->
+            <div style="display:flex; gap:8px; align-items:flex-start; margin-bottom:10px;">
+              <div class="shimmer-block" style="width:36px; height:14px; border-radius:10px; flex-shrink:0;"></div>
+              <div style="flex:1;">
+                <div class="shimmer-block shimmer-line w-full"></div>
+                <div class="shimmer-block shimmer-line w-60"></div>
+              </div>
+            </div>
+            <!-- Signal row shimmer 2 -->
+            <div style="display:flex; gap:8px; align-items:flex-start; margin-bottom:10px;">
+              <div class="shimmer-block" style="width:36px; height:14px; border-radius:10px; flex-shrink:0;"></div>
+              <div style="flex:1;">
+                <div class="shimmer-block shimmer-line w-90"></div>
+                <div class="shimmer-block shimmer-line w-40"></div>
+              </div>
+            </div>
+            <!-- Signal row shimmer 3 -->
+            <div style="display:flex; gap:8px; align-items:flex-start;">
+              <div class="shimmer-block" style="width:36px; height:14px; border-radius:10px; flex-shrink:0;"></div>
+              <div style="flex:1;">
+                <div class="shimmer-block shimmer-line w-80"></div>
+                <div class="shimmer-block shimmer-line w-60"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Strategic Recommendation shimmer -->
+          <div class="brief-section">
+            <div class="section-header-loading">STRATEGIC RECOMMENDATION</div>
+            <div class="shimmer-block shimmer-line w-full"></div>
+            <div class="shimmer-block shimmer-line w-80"></div>
+          </div>
+
+        </div>
+
+      </div>
+    </div><!-- /phone -->
+
+    <!-- Annotation -->
+    <div class="annotation">
+      <div class="annotation-title">DESIGN NOTES — DEVICE 2</div>
+      <ul>
+        <li>Steps 1 and 2 show green checkmarks — clear progression feedback.</li>
+        <li>Central spinner + contextual message reassure the user that work is ongoing.</li>
+        <li>Shimmer placeholders reveal the final content structure before it arrives.</li>
+        <li>Export button is disabled (dimmed) until content is fully generated.</li>
+        <li>Shimmer bars use CSS animation — no JS required for the skeleton effect.</li>
+      </ul>
+    </div>
+
+  </div><!-- /device-col 2 -->
+
+
+  <!-- ══════════════════════════════════════════════════════════════════════
+       DEVICE 3 — Step 3: Brief ready
+  ═══════════════════════════════════════════════════════════════════════════ -->
+  <div class="device-col">
+    <div class="device-label">DEVICE 3 &mdash; Step 3: Brief Ready</div>
+
+    <div class="phone" style="height:780px;">
+      <div class="phone-inner">
+
+        <!-- Nav -->
+        <div class="nav">
+          <div class="nav-logo">MOBILITYSIGNAL</div>
+          <div class="nav-tabs">
+            <div class="nav-tab">Signal</div>
+            <div class="nav-tab">Tracker</div>
+            <div class="nav-tab active">Brief</div>
+            <div class="nav-tab">Agent</div>
+          </div>
+        </div>
+
+        <!-- Panel header -->
+        <div class="panel-header">
+          <div class="panel-title-row">
+            <div class="panel-title">AI <span class="cyan">BRIEF</span></div>
+          </div>
+          <div class="step-bar">
+            <div class="step done">
+              <div class="step-dot">&#10003;</div>
+              Filter
+            </div>
+            <div class="step-connector" style="background:var(--opp); opacity:0.5;"></div>
+            <div class="step done">
+              <div class="step-dot">&#10003;</div>
+              Select
+            </div>
+            <div class="step-connector" style="background:var(--opp); opacity:0.5;"></div>
+            <div class="step done">
+              <div class="step-dot">&#10003;</div>
+              Generate
+            </div>
+          </div>
+        </div>
+
+        <!-- Brief topbar -->
+        <div class="brief-topbar">
+          <div>
+            <div class="brief-topbar-title">Intelligence Brief</div>
+            <div class="brief-topbar-date">Mar 07, 2026 &nbsp;·&nbsp; 3 signals</div>
+          </div>
+          <button class="btn-export-pdf">&#8595; Export PDF</button>
+        </div>
+
+        <!-- Scrollable brief content -->
+        <div class="phone-scroll" style="background:var(--bg); height:calc(780px - 28px - 44px - 72px - 52px); overflow-y:auto;">
+          <div class="brief-body">
+
+            <!-- Executive Summary -->
+            <div class="brief-section">
+              <div class="brief-section-title">EXECUTIVE SUMMARY</div>
+              <p class="brief-text">
+                The EV competitive landscape is entering a critical inflection point. BYD's delivery lead over Tesla signals a durable market share shift, while the EU's stricter CO₂ penalties create an urgent compliance imperative for European OEMs including MobilitySignal's supply partners.
+              </p>
+            </div>
+
+            <!-- Top 3 Signals -->
+            <div class="brief-section">
+              <div class="brief-section-title">TOP 3 SIGNALS</div>
+
+              <div class="signal-item-brief">
+                <span class="badge badge-opp" style="margin-top:2px; flex-shrink:0;">OPP</span>
+                <div class="signal-item-brief-text">
+                  <strong>BYD surpasses Tesla</strong> — opens sourcing negotiation leverage and partnership windows in APAC before competitors respond.
+                </div>
+              </div>
+
+              <div class="signal-item-brief">
+                <span class="badge badge-risk" style="margin-top:2px; flex-shrink:0;">RISK</span>
+                <div class="signal-item-brief-text">
+                  <strong>EU CO₂ tightening</strong> — portfolio fleet average must be reviewed against new 2030 thresholds. Exposure: mid-range ICE segment.
+                </div>
+              </div>
+
+              <div class="signal-item-brief">
+                <span class="badge badge-opp" style="margin-top:2px; flex-shrink:0;">OPP</span>
+                <div class="signal-item-brief-text">
+                  <strong>VW MENA doubling</strong> — regional EV infrastructure growth creates downstream service &amp; fleet management opportunities.
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Strategic Recommendation -->
+            <div class="brief-section">
+              <div class="brief-section-title">STRATEGIC RECOMMENDATION</div>
+              <p class="brief-text">
+                Prioritise a rapid fleet CO₂ audit in H1 2026 to quantify regulatory exposure. In parallel, initiate exploratory talks with BYD MENA and leverage VW's infrastructure commitments to position MobilitySignal as the preferred fleet management partner in the Gulf region.
+              </p>
+            </div>
+
+            <!-- Success indicator -->
+            <div style="display:flex; align-items:center; justify-content:center; gap:8px; padding:10px 0 20px; border-top:1px solid var(--border); margin-top:4px;">
+              <span class="step-done-check">&#10003;</span>
+              <span style="font-family:'Space Mono',monospace; font-size:9px; color:var(--opp); letter-spacing:1px;">BRIEF READY · Generated in 14s</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /phone -->
+
+    <!-- Annotation -->
+    <div class="annotation">
+      <div class="annotation-title">DESIGN NOTES — DEVICE 3</div>
+      <ul>
+        <li>All 3 steps show green checkmarks — completed flow at a glance.</li>
+        <li>Section titles use Space Mono uppercase + cyan — distinct from body DM Sans.</li>
+        <li>Coloured category badges in brief reinforce signal type without re-reading headers.</li>
+        <li>Export PDF button is now active with cyan border — only available when ready.</li>
+        <li>Scrollable area is contained inside the phone frame — mimics native scroll.</li>
+        <li>"Generated in 14s" confirmation anchors trust in the AI response speed.</li>
+      </ul>
+    </div>
+
+  </div><!-- /device-col 3 -->
+
+</div><!-- /devices-row -->
+
+</body>
+</html>

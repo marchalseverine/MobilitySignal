@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ejemplos de plataformas — 3D Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700;800;900&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #050508;
+  --dark: #07070e;
+  --panel: rgba(12,12,22,0.92);
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #e8e8f0;
+  --muted: rgba(232,232,240,0.42);
+  --coral: #FF6B6B;
+  --blue: #4FC3F7;
+  --green: #00e5a0;
+  --white: #ffffff;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--dark);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CURSOR ── */
+.cursor      { position:fixed; left:0; top:0; width:8px; height:8px; background:var(--coral); border-radius:50%; pointer-events:none; z-index:9999; margin-left:-4px; margin-top:-4px; transition:width .2s,height .2s,margin .2s; }
+.cursor-ring { position:fixed; left:0; top:0; width:40px; height:40px; border:1.5px solid rgba(255,107,107,.45); border-radius:50%; pointer-events:none; z-index:9998; margin-left:-20px; margin-top:-20px; transition:width .25s,height .25s,margin .25s; }
+
+/* ── NOISE TEXTURE ── */
+body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"); pointer-events:none; z-index:0; opacity:.35; }
+
+/* ── SECTION WRAPPER ── */
+.section {
+  padding: 100px 48px 120px;
+  position: relative;
+  max-width: 1340px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+/* ── AMBIENT BG ORBS ── */
+.bg-orb { position:fixed; border-radius:50%; filter:blur(100px); pointer-events:none; z-index:0; }
+.bg-orb-1 { width:700px; height:700px; background:radial-gradient(circle,rgba(75,195,247,.07),transparent 70%); top:-200px; right:-150px; animation:orb-drift 10s ease-in-out infinite alternate; }
+.bg-orb-2 { width:500px; height:500px; background:radial-gradient(circle,rgba(255,107,107,.05),transparent 70%); bottom:-100px; left:-100px; animation:orb-drift 13s ease-in-out infinite alternate-reverse; }
+.bg-orb-3 { width:400px; height:400px; background:radial-gradient(circle,rgba(0,229,160,.04),transparent 70%); top:40%; left:35%; animation:orb-drift 9s ease-in-out infinite alternate; }
+@keyframes orb-drift { from{transform:scale(1) translate(0,0)} to{transform:scale(1.15) translate(30px,20px)} }
+
+/* ── SECTION HEADER ── */
+.section-header { margin-bottom: 56px; position:relative; z-index:1; }
+.s-number { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:3px; color:var(--muted); text-transform:uppercase; margin-bottom:16px; display:flex; align-items:center; gap:12px; }
+.s-number::before { content:''; display:block; width:24px; height:1px; background:var(--coral); }
+.s-title { font-family:'Montserrat',sans-serif; font-size:clamp(32px,3.5vw,52px); font-weight:800; line-height:1.1; letter-spacing:-1.5px; color:var(--white); }
+.s-sub   { font-size:16px; color:var(--muted); line-height:1.7; margin-top:14px; max-width:580px; }
+
+/* ── STATS BAR ── */
+.platform-stats {
+  display:flex; align-items:center; gap:28px;
+  margin-bottom:64px; padding:16px 24px;
+  background:rgba(255,255,255,.025); border:1px solid var(--border2);
+  border-radius:12px; position:relative; z-index:1;
+}
+.pstat        { display:flex; align-items:center; gap:10px; }
+.pstat-num    { font-family:'Montserrat',sans-serif; font-size:22px; font-weight:800; color:var(--white); line-height:1; }
+.pstat-label  { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); }
+.pstat-sep    { width:1px; height:28px; background:var(--border); }
+.pstat-live   { display:flex; align-items:center; gap:7px; }
+.pstat-dot    { width:8px; height:8px; border-radius:50%; background:var(--green); animation:blink 2s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+.pstat-label-live { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--green); letter-spacing:1px; text-transform:uppercase; }
+.pstat-cta    { margin-left:auto; }
+.pstat-btn    { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--blue); text-decoration:none; padding:8px 18px; border:1px solid rgba(75,195,247,.3); border-radius:6px; background:rgba(75,195,247,.06); transition:all .25s; letter-spacing:.5px; display:inline-block; }
+.pstat-btn:hover { background:rgba(75,195,247,.14); border-color:rgba(75,195,247,.6); box-shadow:0 0 20px rgba(75,195,247,.18); }
+
+/* ══════════════════════════════════════════════
+   3D FLOATING SCENE
+══════════════════════════════════════════════ */
+
+.platforms-scene {
+  perspective: 1400px;
+  perspective-origin: 50% -10%;
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+  padding: 40px 0 80px;
+}
+
+.platforms-inner {
+  transform-style: preserve-3d;
+  transform: rotateX(10deg);
+  transition: transform 0.06s ease-out;
+  will-change: transform;
+  position: relative;
+}
+
+/* Connecting glow lines between cards */
+.scene-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+/* ── MODULES GRID ── */
+.modules-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  transform-style: preserve-3d;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── MODULE CARD BASE ── */
+.module-card {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  overflow: visible;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  will-change: transform;
+  transform-style: preserve-3d;
+  cursor: default;
+  /* Each card clips its content overflow */
+}
+
+/* Inner clip for preview */
+.module-card-inner {
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Accent colors */
+.mc-blue  { --mc-accent:#4FC3F7; --mc-r:75;  --mc-g:195; --mc-b:247; animation:float1 5.2s ease-in-out infinite; }
+.mc-cyan  { --mc-accent:#00e5e0; --mc-r:0;   --mc-g:229; --mc-b:224; animation:float2 6.4s ease-in-out infinite; }
+.mc-green { --mc-accent:#00e5a0; --mc-r:0;   --mc-g:229; --mc-b:160; animation:float3 4.8s ease-in-out infinite; }
+.mc-coral { --mc-accent:#FF6B6B; --mc-r:255; --mc-g:107; --mc-b:107; animation:float4 7.1s ease-in-out infinite; }
+
+@keyframes float1 { 0%,100%{transform:translateY(0px)   translateZ(24px)} 50%{transform:translateY(-14px) translateZ(24px)} }
+@keyframes float2 { 0%,100%{transform:translateY(-7px)  translateZ(8px)}  50%{transform:translateY(7px)   translateZ(8px)}  }
+@keyframes float3 { 0%,100%{transform:translateY(-4px)  translateZ(16px)} 50%{transform:translateY(-18px) translateZ(16px)} }
+@keyframes float4 { 0%,100%{transform:translateY(-10px) translateZ(32px)} 50%{transform:translateY(4px)   translateZ(32px)} }
+
+/* Top gradient line */
+.module-card-inner::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,transparent,var(--mc-accent),transparent);
+  opacity:.55; z-index:4; transition:opacity .4s;
+}
+.module-card:hover .module-card-inner::before { opacity:1; }
+
+/* Inner glow radial */
+.module-card-inner::after {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 100% 28% at 50% 0%, rgba(var(--mc-r),var(--mc-g),var(--mc-b),.1), transparent 55%);
+  opacity:0; z-index:0; pointer-events:none; transition:opacity .5s;
+}
+.module-card:hover .module-card-inner::after { opacity:1; }
+
+/* ── GLOW HALO BELOW CARD ── */
+.card-glow {
+  position: absolute;
+  bottom: -28px;
+  left: 12%;
+  right: 12%;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(var(--mc-r),var(--mc-g),var(--mc-b),.55), transparent 70%);
+  filter: blur(16px);
+  animation: glow-pulse 5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+.mc-blue  .card-glow { animation-delay:0s; }
+.mc-cyan  .card-glow { animation-delay:1.6s; }
+.mc-green .card-glow { animation-delay:1.2s; }
+.mc-coral .card-glow { animation-delay:2.4s; }
+@keyframes glow-pulse { 0%,100%{opacity:.45;transform:scaleX(1)} 50%{opacity:.85;transform:scaleX(1.1)} }
+
+/* ── SCAN LINE ── */
+.module-scan {
+  position:absolute; left:0; right:0; height:1.5px; top:0;
+  background:linear-gradient(90deg,transparent,var(--mc-accent),transparent);
+  opacity:0; z-index:5; animation:mscan 7s ease-in-out infinite; pointer-events:none;
+}
+.mc-blue  .module-scan { animation-delay:0s; }
+.mc-cyan  .module-scan { animation-delay:1.75s; }
+.mc-green .module-scan { animation-delay:3.5s; }
+.mc-coral .module-scan { animation-delay:5.25s; }
+@keyframes mscan { 0%{top:0%;opacity:0} 4%{opacity:.6} 96%{opacity:.2} 100%{top:100%;opacity:0} }
+
+/* Corner accent glow */
+.module-corner {
+  position:absolute; top:0; right:0; width:80px; height:80px;
+  background:radial-gradient(circle at top right, rgba(var(--mc-r),var(--mc-g),var(--mc-b),.15), transparent 70%);
+  pointer-events:none; z-index:1;
+}
+
+/* ─── PREVIEW AREA ─── */
+.module-preview {
+  background: #04040e;
+  padding: 13px 13px 0;
+  height: 255px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  z-index: 1;
+}
+.module-preview::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:48px;
+  background:linear-gradient(to bottom, transparent, #04040e);
+  pointer-events:none; z-index:3;
+}
+
+/* ─── COMMON PREVIEW UI ─── */
+.mp-header { display:flex; align-items:center; justify-content:space-between; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,.06); flex-shrink:0; }
+.mp-label  { font-family:'JetBrains Mono',monospace; font-size:8px; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,.3); }
+.mp-badge  { font-family:'JetBrains Mono',monospace; font-size:7px; padding:2px 8px; border-radius:3px; letter-spacing:.5px; text-transform:uppercase; font-weight:700; }
+.mp-badge--blue  { background:rgba(75,195,247,.1);  border:1px solid rgba(75,195,247,.25);  color:#4FC3F7; }
+.mp-badge--cyan  { background:rgba(0,229,224,.1);   border:1px solid rgba(0,229,224,.25);   color:#00e5e0; }
+.mp-badge--green { background:rgba(0,229,160,.1);   border:1px solid rgba(0,229,160,.25);   color:#00e5a0; }
+.mp-badge--coral { background:rgba(255,107,107,.1); border:1px solid rgba(255,107,107,.25); color:#FF6B6B; }
+.mp-toggle { display:flex; align-items:center; gap:6px; font-family:'JetBrains Mono',monospace; font-size:8px; color:var(--green); letter-spacing:1px; background:rgba(0,229,160,.1); border:1px solid rgba(0,229,160,.2); border-radius:20px; padding:3px 10px; }
+.toggle-dot { width:7px; height:7px; border-radius:50%; background:var(--green); animation:blink 1.5s ease-in-out infinite; }
+.mp-filters { display:flex; gap:4px; flex-wrap:wrap; flex-shrink:0; }
+.mpf { font-family:'JetBrains Mono',monospace; font-size:7px; padding:2px 7px; border-radius:3px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); color:rgba(255,255,255,.2); letter-spacing:.3px; }
+.mpf--active { background:rgba(75,195,247,.1); border-color:rgba(75,195,247,.28); color:#4FC3F7; }
+.mpf--opp    { color:rgba(0,229,160,.55); }
+.mpf--threat { color:rgba(255,107,107,.55); }
+.mpf--watch  { color:rgba(255,183,77,.55); }
+
+/* ── 01 SIGNAL FEED ── */
+.mp-sigstat-row { display:flex; gap:5px; flex-shrink:0; }
+.mp-sigstat { display:flex; align-items:center; gap:4px; padding:3px 8px; border-radius:4px; font-family:'JetBrains Mono',monospace; font-size:8px; font-weight:700; }
+.mp-sigstat--all    { background:rgba(75,195,247,.08);  color:#4FC3F7; }
+.mp-sigstat--opp    { background:rgba(0,229,160,.08);   color:#00e5a0; }
+.mp-sigstat--threat { background:rgba(255,107,107,.08); color:#FF6B6B; }
+.mp-sigstat--watch  { background:rgba(255,183,77,.08);  color:#FFB74D; }
+.mp-signals { display:flex; flex-direction:column; gap:5px; flex:1; overflow:hidden; }
+.mps-card { background:rgba(255,255,255,.025); border-radius:5px; padding:6px 9px; border-left:2px solid transparent; flex-shrink:0; }
+.mps--threat { border-left-color:#FF6B6B; }
+.mps--opp    { border-left-color:#00e5a0; }
+.mps--watch  { border-left-color:#FFB74D; }
+.mps-top     { display:flex; align-items:center; justify-content:space-between; margin-bottom:3px; }
+.mps-src     { font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(255,255,255,.2); }
+.mps-tag     { font-family:'JetBrains Mono',monospace; font-size:7px; padding:1px 5px; border-radius:2px; font-weight:700; letter-spacing:.3px; }
+.mps-tag--threat { background:rgba(255,107,107,.18); color:#FF6B6B; }
+.mps-tag--opp    { background:rgba(0,229,160,.14);   color:#00e5a0; }
+.mps-tag--watch  { background:rgba(255,183,77,.14);  color:#FFB74D; }
+.mps-title { font-size:9px; color:rgba(255,255,255,.78); font-weight:600; line-height:1.3; margin-bottom:3px; }
+.mps-foot  { display:flex; align-items:center; justify-content:space-between; }
+.mps-tags  { display:flex; gap:3px; }
+.mps-tags span { font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(255,255,255,.18); background:rgba(255,255,255,.04); padding:1px 5px; border-radius:2px; }
+.mps-impact { font-family:'JetBrains Mono',monospace; font-size:7px; }
+
+/* ── 02 PARTNERSHIP TRACKER ── */
+.mp-pt-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; flex-shrink:0; }
+.mpt-stat { background:rgba(255,255,255,.03); border:1px solid rgba(0,229,224,.08); border-radius:5px; padding:5px 6px; text-align:center; }
+.mpt-num  { font-family:'Montserrat',sans-serif; font-size:14px; font-weight:800; color:#00e5e0; display:block; line-height:1; margin-bottom:2px; }
+.mpt-lbl  { font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(255,255,255,.18); }
+.mp-table { flex:1; overflow:hidden; display:flex; flex-direction:column; gap:3px; }
+.mpt-row  { display:grid; grid-template-columns:1fr 1.5fr auto; gap:5px; padding:5px 8px; border-radius:4px; align-items:center; }
+.mpt-head { background:rgba(255,255,255,.04); font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(255,255,255,.18); letter-spacing:.5px; text-transform:uppercase; }
+.mpt-row-data { background:rgba(255,255,255,.015); }
+.mpt-selected { background:rgba(0,229,224,.06) !important; border:1px solid rgba(0,229,224,.15); }
+.mpt-oem     { color:rgba(255,255,255,.8); font-weight:600; font-size:8px; }
+.mpt-partner { color:#4FC3F7; font-size:8px; }
+.mpt-status  { font-family:'JetBrains Mono',monospace; font-size:7px; padding:2px 6px; border-radius:3px; font-weight:700; white-space:nowrap; }
+.mpt-active  { background:rgba(0,229,160,.12); border:1px solid rgba(0,229,160,.2); color:#00e5a0; }
+.mpt-pilot   { background:rgba(255,183,77,.1); border:1px solid rgba(255,183,77,.2); color:#FFB74D; }
+
+/* ── 03 AI BRIEF GENERATOR ── */
+.mp-steps { display:flex; align-items:center; gap:4px; flex-shrink:0; }
+.mpstep { display:flex; align-items:center; gap:4px; font-family:'JetBrains Mono',monospace; font-size:8px; color:rgba(255,255,255,.22); padding:3px 8px; border-radius:4px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); flex-shrink:0; white-space:nowrap; }
+.mpstep-num { width:14px; height:14px; border-radius:50%; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; font-size:8px; flex-shrink:0; }
+.mpstep--done   { color:rgba(0,229,160,.8); border-color:rgba(0,229,160,.2); background:rgba(0,229,160,.06); }
+.mpstep--done .mpstep-num { background:rgba(0,229,160,.2); }
+.mpstep--active { color:#fff; border-color:rgba(0,229,160,.5); background:rgba(0,229,160,.12); }
+.mpstep--active .mpstep-num { background:rgba(0,229,160,.3); color:var(--green); }
+.mpstep-line  { flex:1; height:1px; background:rgba(255,255,255,.08); }
+.mp-brief-sel { display:flex; align-items:center; justify-content:space-between; padding:5px 8px; background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.07); border-radius:5px; flex-shrink:0; }
+.mpbs-label   { font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(255,255,255,.25); }
+.mpbs-count   { font-family:'JetBrains Mono',monospace; font-size:8px; font-weight:700; }
+.mpbs-opp   { color:#00e5a0; }
+.mpbs-risk  { color:#FF6B6B; }
+.mpbs-watch { color:#FFB74D; }
+.mp-brief { flex:1; background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.07); border-radius:8px; padding:10px 12px; overflow:hidden; display:flex; flex-direction:column; gap:5px; }
+.mpb-type    { font-family:'JetBrains Mono',monospace; font-size:7px; letter-spacing:1.5px; color:#FFB74D; text-transform:uppercase; }
+.mpb-title   { font-family:'Montserrat',sans-serif; font-size:12px; font-weight:800; color:#fff; line-height:1.15; letter-spacing:-.3px; }
+.mpb-meta    { font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(255,255,255,.18); }
+.mpb-divider { height:1px; background:rgba(255,255,255,.06); margin:2px 0; }
+.mpb-section { font-family:'JetBrains Mono',monospace; font-size:7px; letter-spacing:1px; color:#00e5a0; text-transform:uppercase; }
+.mpb-text    { font-size:8px; color:rgba(255,255,255,.38); line-height:1.5; overflow:hidden; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; }
+.mpb-actions { display:flex; gap:6px; margin-top:auto; padding-top:3px; }
+.mpb-btn     { font-family:'JetBrains Mono',monospace; font-size:7px; padding:3px 9px; border:1px solid rgba(255,255,255,.1); border-radius:3px; color:rgba(255,255,255,.3); }
+
+/* ── 04 INTELLIGENCE AGENT ── */
+.mp-agent   { display:grid; grid-template-columns:1fr 1fr; gap:8px; flex:1; overflow:hidden; }
+.mpa-left, .mpa-right { display:flex; flex-direction:column; gap:5px; overflow:hidden; }
+.mpa-section { font-family:'JetBrains Mono',monospace; font-size:7px; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,.2); }
+.mpa-schedule { display:grid; grid-template-columns:1fr 1fr; gap:3px; }
+.mpas { font-family:'JetBrains Mono',monospace; font-size:7px; padding:4px 5px; border:1px solid rgba(255,255,255,.06); border-radius:4px; color:rgba(255,255,255,.22); text-align:center; }
+.mpas--active { border-color:rgba(255,107,107,.35); background:rgba(255,107,107,.07); color:#FF6B6B; }
+.mpa-query { font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(255,255,255,.28); padding:3px 6px; background:rgba(255,255,255,.02); border-radius:3px; border-left:1px solid rgba(255,107,107,.2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mpa-run-header { display:flex; gap:6px; flex-shrink:0; }
+.mpa-stat { flex:1; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); border-radius:5px; padding:5px 6px; text-align:center; }
+.mpas-num { font-family:'Montserrat',sans-serif; font-size:14px; font-weight:800; color:var(--white); display:block; line-height:1; margin-bottom:2px; }
+.mpas-lbl { font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(255,255,255,.18); }
+.mpa-run-item { background:rgba(255,107,107,.04); border:1px solid rgba(255,107,107,.1); border-radius:5px; padding:6px 8px; }
+.mpar-date { font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(255,255,255,.2); display:block; margin-bottom:2px; }
+.mpar-text { font-size:8px; color:rgba(255,255,255,.6); font-weight:600; }
+.mpa-brief-preview { flex:1; background:rgba(255,255,255,.02); border-radius:5px; padding:7px 8px; overflow:hidden; }
+.mpabp-label { font-family:'JetBrains Mono',monospace; font-size:7px; color:rgba(255,107,107,.7); margin-bottom:4px; letter-spacing:.5px; }
+.mpabp-text  { font-size:8px; color:rgba(255,255,255,.3); line-height:1.5; }
+
+/* ─── MODULE INFO ─── */
+.module-info { padding:16px 20px 18px; border-top:1px solid var(--border); position:relative; z-index:1; background:var(--panel); border-radius:0 0 20px 20px; }
+.mi-num   { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:2px; color:rgba(var(--mc-r),var(--mc-g),var(--mc-b),.5); margin-bottom:4px; }
+.mi-title { font-family:'Montserrat',sans-serif; font-size:19px; font-weight:800; color:var(--white); margin-bottom:6px; letter-spacing:-.5px; }
+.mi-desc  { font-size:13px; color:var(--muted); line-height:1.6; margin-bottom:10px; }
+.mi-tags  { display:flex; flex-wrap:wrap; gap:6px; }
+.mi-tags span { font-family:'JetBrains Mono',monospace; font-size:9px; padding:3px 9px; border-radius:3px; background:rgba(255,255,255,.03); border:1px solid var(--border); color:var(--muted); }
+.mi-tags .ai   { background:rgba(255,107,107,.07); border-color:rgba(255,107,107,.2); color:var(--coral); }
+.mi-tags .live { background:rgba(0,229,160,.07);   border-color:rgba(0,229,160,.2);   color:var(--green); }
+
+/* ─── CTA ─── */
+.modules-cta { display:flex; align-items:center; justify-content:center; gap:24px; padding:48px 0 0; position:relative; z-index:1; }
+.modules-cta-btn { display:inline-flex; align-items:center; gap:10px; font-family:'Montserrat',sans-serif; font-size:14px; font-weight:700; color:var(--white); text-decoration:none; padding:14px 32px; background:rgba(255,255,255,.04); border:1px solid var(--border2); border-radius:10px; transition:all .3s; }
+.modules-cta-btn:hover { background:rgba(75,195,247,.08); border-color:rgba(75,195,247,.35); box-shadow:0 12px 40px rgba(75,195,247,.15); }
+.mcb-dot   { width:8px; height:8px; border-radius:50%; background:var(--green); animation:blink 2s ease-in-out infinite; }
+.mcb-arrow { color:var(--blue); font-size:16px; }
+.modules-cta-note { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:.5px; }
+
+/* ── ENTRANCE ── */
+.module-card { opacity:0; }
+
+/* ══════════════════════
+   RESPONSIVE — MOBILE
+══════════════════════ */
+@media (max-width: 900px) {
+  .section { padding: 72px 20px 80px; }
+
+  /* Disable 3D perspective on mobile — trop instable au touch */
+  .platforms-scene { perspective: none; }
+  .platforms-inner { transform: none !important; transition: none !important; }
+  .module-card     { animation: float-mobile 5s ease-in-out infinite !important; transform: none !important; }
+  .mc-blue  { animation-delay: 0s   !important; }
+  .mc-cyan  { animation-delay: 1.2s !important; }
+  .mc-green { animation-delay: 0.6s !important; }
+  .mc-coral { animation-delay: 1.8s !important; }
+  @keyframes float-mobile { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-6px)} }
+
+  .modules-grid { grid-template-columns: 1fr; gap: 20px; }
+
+  /* Stats bar compact */
+  .platform-stats {
+    flex-wrap: wrap; gap: 14px; padding: 14px 16px;
+    margin-bottom: 40px;
+  }
+  .pstat-cta { width: 100%; }
+  .pstat-btn { width: 100%; text-align: center; padding: 10px; }
+
+  /* Preview height réduite */
+  .module-preview { height: 220px; }
+
+  /* Agent: une seule colonne */
+  .mp-agent { grid-template-columns: 1fr; }
+  .mpa-right { display: none; }
+
+  /* Steps compact */
+  .mpstep span { display: none; }
+  .mp-steps { gap: 3px; }
+
+  /* Brief sel compact */
+  .mp-brief-sel .mpbs-label:last-child { display: none; }
+
+  /* CTA */
+  .modules-cta { flex-direction: column; gap: 12px; padding-top: 32px; text-align: center; }
+  .modules-cta-btn { width: 100%; justify-content: center; }
+
+  /* Partnership tracker: simplify */
+  .mp-pt-stats { grid-template-columns: repeat(2, 1fr); }
+
+  /* Section title smaller */
+  .s-title { letter-spacing: -1px; }
+  .s-sub   { font-size: 15px; }
+}
+
+@media (max-width: 480px) {
+  .section { padding: 60px 16px 60px; }
+  .module-preview { height: 200px; }
+  .mp-sigstat-row { display: none; }
+  .platform-stats { gap: 10px; }
+  .pstat-num { font-size: 18px; }
+  .scene-lines { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- BG ORBS -->
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
+<section class="section">
+
+  <!-- HEADER -->
+  <div class="section-header">
+    <div class="s-number">02 — Lo que sabemos construir</div>
+    <h2 class="s-title">Ejemplos de plataformas.</h2>
+    <p class="s-sub">Cuatro módulos construidos para MobilitySignal. Un sistema vivo de inteligencia de mercado: señales, partnerships, briefs IA y un agente autónomo.</p>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="platform-stats">
+    <div class="pstat"><span class="pstat-num">4</span><span class="pstat-label">Módulos</span></div>
+    <div class="pstat-sep"></div>
+    <div class="pstat"><span class="pstat-num">20</span><span class="pstat-label">Señales live</span></div>
+    <div class="pstat-sep"></div>
+    <div class="pstat"><span class="pstat-num">34</span><span class="pstat-label">Partnerships</span></div>
+    <div class="pstat-sep"></div>
+    <div class="pstat-live"><span class="pstat-dot"></span><span class="pstat-label-live">Demo disponible</span></div>
+    <div class="pstat-cta"><a href="#" class="pstat-btn">Acceder a la demo →</a></div>
+  </div>
+
+  <!-- 3D SCENE -->
+  <div class="platforms-scene">
+    <div class="platforms-inner" id="platformsInner">
+
+      <!-- CONNECTION LINES SVG -->
+      <svg class="scene-lines" id="sceneLines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#4FC3F7" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#4FC3F7" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#00e5e0" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00e5a0" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#00e5a0" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#FF6B6B" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="lg3" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#4FC3F7" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#4FC3F7" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#00e5a0" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="lg4" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#00e5e0" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#FF6B6B" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#FF6B6B" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <!-- Horizontal lines between top and bottom rows -->
+        <line x1="25" y1="48" x2="75" y2="48" stroke="url(#lg1)" stroke-width="0.3"/>
+        <line x1="25" y1="52" x2="75" y2="52" stroke="url(#lg1)" stroke-width="0.3"/>
+        <!-- Diagonal lines -->
+        <line x1="25" y1="48" x2="75" y2="52" stroke="url(#lg2)" stroke-width="0.2"/>
+        <line x1="75" y1="48" x2="25" y2="52" stroke="url(#lg2)" stroke-width="0.2"/>
+        <!-- Vertical left -->
+        <line x1="25" y1="20" x2="25" y2="80" stroke="url(#lg3)" stroke-width="0.3"/>
+        <!-- Vertical right -->
+        <line x1="75" y1="20" x2="75" y2="80" stroke="url(#lg4)" stroke-width="0.3"/>
+      </svg>
+
+      <!-- MODULES GRID -->
+      <div class="modules-grid" id="modulesGrid">
+
+        <!-- ─── 01 SIGNAL FEED ─── -->
+        <div class="module-card mc-blue" data-tilt>
+          <div class="card-glow"></div>
+          <div class="module-scan"></div>
+          <div class="module-corner"></div>
+          <div class="module-card-inner">
+            <div class="module-preview">
+              <div class="mp-header">
+                <span class="mp-label">Signal Feed</span>
+                <span class="mp-badge mp-badge--blue">20 signals</span>
+              </div>
+              <div class="mp-sigstat-row">
+                <span class="mp-sigstat mp-sigstat--all">20 ALL</span>
+                <span class="mp-sigstat mp-sigstat--opp">6 OPP</span>
+                <span class="mp-sigstat mp-sigstat--threat">5 THREAT</span>
+                <span class="mp-sigstat mp-sigstat--watch">9 WATCH</span>
+              </div>
+              <div class="mp-filters">
+                <span class="mpf mpf--active">ALL</span>
+                <span class="mpf mpf--opp">OPPORTUNITY</span>
+                <span class="mpf mpf--threat">THREAT</span>
+                <span class="mpf mpf--watch">WATCH</span>
+                <span class="mpf">OEM</span><span class="mpf">GENAI</span><span class="mpf">EV</span>
+              </div>
+              <div class="mp-signals">
+                <div class="mps-card mps--threat">
+                  <div class="mps-top"><span class="mps-src">TechCrunch · 2h ago</span><span class="mps-tag mps-tag--threat">THREAT</span></div>
+                  <div class="mps-title">Apple to embed multiple GenAI assistants directly into CarPlay</div>
+                  <div class="mps-foot"><div class="mps-tags"><span>#OEM</span><span>#GenAI</span><span>#CarPlay</span></div><span class="mps-impact" style="color:rgba(255,107,107,.7)">● HIGH</span></div>
+                </div>
+                <div class="mps-card mps--opp">
+                  <div class="mps-top"><span class="mps-src">The Verge · 6h ago</span><span class="mps-tag mps-tag--opp">OPPORTUNITY</span></div>
+                  <div class="mps-title">GM drops CarPlay support on 2026 Blazer EV lineup</div>
+                  <div class="mps-foot"><div class="mps-tags"><span>#OEM</span><span>#GenAI</span><span>#EV</span></div><span class="mps-impact" style="color:rgba(255,107,107,.7)">● HIGH</span></div>
+                </div>
+                <div class="mps-card mps--watch">
+                  <div class="mps-top"><span class="mps-src">Reuters · 1d ago</span><span class="mps-tag mps-tag--watch">WATCH</span></div>
+                  <div class="mps-title">Volkswagen expands ChatGPT integration to 50M vehicles</div>
+                  <div class="mps-foot"><div class="mps-tags"><span>#OEM</span><span>#GenAI</span><span>#Voice</span></div><span class="mps-impact" style="color:rgba(255,183,77,.7)">● HIGH</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="module-info">
+              <div class="mi-num">01 · SIGNAL FEED</div>
+              <div class="mi-title">Signal Feed</div>
+              <div class="mi-desc">Señales curadas del mercado automotriz e IA clasificadas en tiempo real.</div>
+              <div class="mi-tags"><span>Vue.js 3</span><span>REST API</span><span class="ai">News API</span><span class="live">Live</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── 02 PARTNERSHIP TRACKER ─── -->
+        <div class="module-card mc-cyan" data-tilt>
+          <div class="card-glow"></div>
+          <div class="module-scan"></div>
+          <div class="module-corner"></div>
+          <div class="module-card-inner">
+            <div class="module-preview">
+              <div class="mp-header">
+                <span class="mp-label">Partnership Tracker</span>
+                <span class="mp-badge mp-badge--cyan">34 partnerships</span>
+              </div>
+              <div class="mp-pt-stats">
+                <div class="mpt-stat"><span class="mpt-num">34</span><span class="mpt-lbl">Partnerships</span></div>
+                <div class="mpt-stat"><span class="mpt-num">23</span><span class="mpt-lbl">OEMs</span></div>
+                <div class="mpt-stat"><span class="mpt-num">22</span><span class="mpt-lbl">Partners</span></div>
+                <div class="mpt-stat"><span class="mpt-num">4</span><span class="mpt-lbl">Regions</span></div>
+              </div>
+              <div class="mp-filters">
+                <span class="mpf">ALL TYPES</span>
+                <span class="mpf" style="background:rgba(0,229,224,.1);border-color:rgba(0,229,224,.3);color:#00e5e0">VOICE AI</span>
+                <span class="mpf">AI PLATFORM</span><span class="mpf">ADAS</span><span class="mpf">AI CHIP</span>
+              </div>
+              <div class="mp-table">
+                <div class="mpt-row mpt-head"><span>OEM</span><span>TECH PARTNER</span><span>STATUS</span></div>
+                <div class="mpt-row mpt-row-data mpt-selected"><span class="mpt-oem">Volkswagen</span><span class="mpt-partner">OpenAI / ChatGPT</span><span class="mpt-status mpt-active">Active</span></div>
+                <div class="mpt-row mpt-row-data"><span class="mpt-oem">Stellantis</span><span class="mpt-partner">SoundHound AI</span><span class="mpt-status mpt-active">Active</span></div>
+                <div class="mpt-row mpt-row-data"><span class="mpt-oem">BMW</span><span class="mpt-partner">Amazon Alexa Auto</span><span class="mpt-status mpt-active">Active</span></div>
+                <div class="mpt-row mpt-row-data"><span class="mpt-oem">Kia</span><span class="mpt-partner">Amazon Alexa Auto</span><span class="mpt-status mpt-active">Active</span></div>
+                <div class="mpt-row mpt-row-data"><span class="mpt-oem">BMW</span><span class="mpt-partner">Mistral AI</span><span class="mpt-status mpt-pilot">Pilot</span></div>
+              </div>
+            </div>
+            <div class="module-info">
+              <div class="mi-num">02 · PARTNERSHIP TRACKER</div>
+              <div class="mi-title">Partnership Tracker</div>
+              <div class="mi-desc">34 alianzas OEM × IA cartografiadas por tipo, región y estado.</div>
+              <div class="mi-tags"><span>Vue.js 3</span><span>Google Sheets</span><span class="ai">Data API</span><span class="live">Live</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── 03 AI BRIEF GENERATOR ─── -->
+        <div class="module-card mc-green" data-tilt>
+          <div class="card-glow"></div>
+          <div class="module-scan"></div>
+          <div class="module-corner"></div>
+          <div class="module-card-inner">
+            <div class="module-preview">
+              <div class="mp-header">
+                <span class="mp-label">AI Brief Generator</span>
+                <span class="mp-badge mp-badge--green">GPT-4o</span>
+              </div>
+              <div class="mp-steps">
+                <div class="mpstep mpstep--done"><div class="mpstep-num">✓</div><span>Filter</span></div>
+                <div class="mpstep-line"></div>
+                <div class="mpstep mpstep--done"><div class="mpstep-num">✓</div><span>Select signals</span></div>
+                <div class="mpstep-line"></div>
+                <div class="mpstep mpstep--active"><div class="mpstep-num">3</div><span>Generate</span></div>
+              </div>
+              <div class="mp-brief-sel">
+                <span class="mpbs-label">6 selected —</span>
+                <span class="mpbs-count mpbs-opp">6 Opp</span>&nbsp;
+                <span class="mpbs-count mpbs-risk">0 Risk</span>&nbsp;
+                <span class="mpbs-count mpbs-watch">0 Watch</span>
+                <span class="mpbs-label" style="margin-left:auto">OpenAI (GPT)</span>
+              </div>
+              <div class="mp-brief">
+                <div class="mpb-type">Intelligence Brief</div>
+                <div class="mpb-title">AUTOMOTIVE AI<br>SIGNAL BRIEF</div>
+                <div class="mpb-meta">MobilitySignal · 07 March 2026 · 6 signals analyzed</div>
+                <div class="mpb-divider"></div>
+                <div class="mpb-section">Executive Summary</div>
+                <div class="mpb-text">Recent developments highlight rapid AI integration across automotive OEMs and dealerships, reinforcing the need for MobilitySignal to prioritize AI-driven market insights and dealer digital transformation.</div>
+                <div class="mpb-actions"><span class="mpb-btn">📋 COPY</span><span class="mpb-btn">↓ MARKDOWN</span></div>
+              </div>
+            </div>
+            <div class="module-info">
+              <div class="mi-num">03 · AI BRIEF GENERATOR</div>
+              <div class="mi-title">AI Brief Generator</div>
+              <div class="mi-desc">De señales brutas a brief ejecutivo listo para el CEO en 3 pasos.</div>
+              <div class="mi-tags"><span>Vue.js 3</span><span>Node.js</span><span class="ai">OpenAI GPT-4o</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── 04 INTELLIGENCE AGENT ─── -->
+        <div class="module-card mc-coral" data-tilt>
+          <div class="card-glow"></div>
+          <div class="module-scan"></div>
+          <div class="module-corner"></div>
+          <div class="module-card-inner">
+            <div class="module-preview">
+              <div class="mp-header">
+                <span class="mp-label">Intelligence Agent</span>
+                <div class="mp-toggle"><span class="toggle-dot"></span>AGENT ACTIVE</div>
+              </div>
+              <div class="mp-agent">
+                <div class="mpa-left">
+                  <div class="mpa-section">Schedule</div>
+                  <div class="mpa-schedule">
+                    <div class="mpas mpas--active">Daily 07:00</div>
+                    <div class="mpas">Daily 10:35</div>
+                    <div class="mpas">2× Daily</div>
+                    <div class="mpas">Weekly</div>
+                    <div class="mpas" style="grid-column:1/-1">Custom cron</div>
+                  </div>
+                  <div class="mpa-section">Watchlist</div>
+                  <div class="mpa-query">01 automotive OEM generative AI 2026</div>
+                  <div class="mpa-query">02 CarPlay infotainment AI assistant</div>
+                  <div class="mpa-query">03 EV electric vehicle AI forecast</div>
+                </div>
+                <div class="mpa-right">
+                  <div class="mpa-run-header">
+                    <div class="mpa-stat"><span class="mpas-num">1</span><span class="mpas-lbl">Runs</span></div>
+                    <div class="mpa-stat"><span class="mpas-num" style="color:var(--green)">100%</span><span class="mpas-lbl">Success</span></div>
+                    <div class="mpa-stat"><span class="mpas-num">4.0</span><span class="mpas-lbl">Signals</span></div>
+                  </div>
+                  <div class="mpa-run-item">
+                    <span class="mpar-date">Fri 6 Mar · 23:23</span>
+                    <div class="mpar-text">MobilitySignal Intelligence — Default</div>
+                  </div>
+                  <div class="mpa-brief-preview">
+                    <div class="mpabp-label">Executive Summary</div>
+                    <div class="mpabp-text">A potential closure of the Strait of Hormuz poses a systemic risk with cascading supply chain impacts, threatening OEM and EV sectors globally…</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="module-info">
+              <div class="mi-num">04 · INTELLIGENCE AGENT</div>
+              <div class="mi-title">Intelligence Agent</div>
+              <div class="mi-desc">Agente autónomo que genera un brief de inteligencia cada mañana. Configura una vez.</div>
+              <div class="mi-tags"><span>Node.js</span><span>Cron</span><span class="ai">AI Agent</span><span class="live">Autonome</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /modules-grid -->
+    </div><!-- /platforms-inner -->
+  </div><!-- /platforms-scene -->
+
+  <!-- CTA -->
+  <div class="modules-cta">
+    <a href="#" class="modules-cta-btn">
+      <span class="mcb-dot"></span>
+      Acceder a la demo completa
+      <span class="mcb-arrow">→</span>
+    </a>
+    <span class="modules-cta-note">Demo interactiva disponible · MobilitySignal</span>
+  </div>
+
+</section>
+
+<script>
+/* ── CURSOR ── */
+(function() {
+  var c = document.getElementById('cursor');
+  var r = document.getElementById('cursor-ring');
+  if (!c || !r) return;
+  var mx=0, my=0, rx=0, ry=0;
+  document.addEventListener('mousemove', function(e) { mx=e.clientX; my=e.clientY; });
+  (function loop() {
+    c.style.left=mx+'px'; c.style.top=my+'px';
+    rx+=(mx-rx)*.1; ry+=(my-ry)*.1;
+    r.style.left=rx+'px'; r.style.top=ry+'px';
+    requestAnimationFrame(loop);
+  })();
+  document.querySelectorAll('a,.module-card,.mpf,.mpt-row-data,.mpb-btn,.pstat-btn').forEach(function(el) {
+    el.addEventListener('mouseenter', function() {
+      c.style.width='12px'; c.style.height='12px'; c.style.marginLeft='-6px'; c.style.marginTop='-6px';
+      r.style.width='56px'; r.style.height='56px'; r.style.marginLeft='-28px'; r.style.marginTop='-28px';
+    });
+    el.addEventListener('mouseleave', function() {
+      c.style.width='8px'; c.style.height='8px'; c.style.marginLeft='-4px'; c.style.marginTop='-4px';
+      r.style.width='40px'; r.style.height='40px'; r.style.marginLeft='-20px'; r.style.marginTop='-20px';
+    });
+  });
+})();
+
+/* ── 3D SCENE MOUSE PARALLAX (desktop only) ── */
+(function() {
+  if (window.innerWidth <= 900) return;
+  var inner = document.getElementById('platformsInner');
+  var baseX = 10, curX = baseX, curY = 0;
+  var targetX = baseX, targetY = 0;
+  var isOver = false;
+
+  document.addEventListener('mousemove', function(e) {
+    var nx = (e.clientX / window.innerWidth  - 0.5);
+    var ny = (e.clientY / window.innerHeight - 0.5);
+    targetY =  nx * 9;
+    targetX = baseX + ny * -5;
+  });
+
+  document.addEventListener('mouseleave', function() {
+    targetX = baseX; targetY = 0;
+  });
+
+  (function animate() {
+    curX += (targetX - curX) * 0.05;
+    curY += (targetY - curY) * 0.05;
+    inner.style.transform = 'rotateX(' + curX + 'deg) rotateY(' + curY + 'deg)';
+    requestAnimationFrame(animate);
+  })();
+})();
+
+/* ── PER-CARD MICRO-TILT on hover (desktop only) ── */
+if (window.innerWidth > 900) document.querySelectorAll('[data-tilt]').forEach(function(card) {
+  var bounds;
+  card.addEventListener('mouseenter', function() { bounds = card.getBoundingClientRect(); });
+  card.addEventListener('mousemove', function(e) {
+    if (!bounds) bounds = card.getBoundingClientRect();
+    var x  = e.clientX - bounds.left;
+    var y  = e.clientY - bounds.top;
+    var cx = bounds.width  / 2;
+    var cy = bounds.height / 2;
+    var rx = ((y - cy) / cy) * -4;
+    var ry = ((x - cx) / cx) *  5;
+    card.style.transition = 'box-shadow .3s, border-color .3s';
+    card.style.transform  = 'perspective(800px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) scale(1.015)';
+  });
+  card.addEventListener('mouseleave', function() {
+    card.style.transition = 'transform .6s cubic-bezier(.16,1,.3,1), box-shadow .4s, border-color .4s';
+    card.style.transform  = '';
+  });
+  window.addEventListener('scroll', function() { bounds = null; }, { passive: true });
+  window.addEventListener('resize', function() { bounds = null; }, { passive: true });
+});
+
+/* ── ENTRANCE ANIMATION ── */
+var cards = document.querySelectorAll('.module-card');
+cards.forEach(function(c, i) {
+  c.style.opacity    = '0';
+  c.style.transform  = 'translateY(40px) scale(0.96)';
+  c.style.transition = 'opacity .7s ease ' + (i*0.14) + 's, transform .7s cubic-bezier(.16,1,.3,1) ' + (i*0.14) + 's';
+});
+var obs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity   = '1';
+      entry.target.style.transform = '';
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+cards.forEach(function(c) { obs.observe(c); });
+</script>
+</body>
+</html>

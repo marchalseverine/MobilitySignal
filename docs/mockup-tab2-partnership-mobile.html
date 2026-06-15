@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MobilitySignal – Partnership Tracker · Mobile Mockup</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+    /* ── Design tokens ───────────────────────────────────────────── */
+    :root {
+      --bg:         #06090f;
+      --surface:    #0d1420;
+      --surface2:   #111c2e;
+      --border:     rgba(255,255,255,0.08);
+      --border-hi:  rgba(255,255,255,0.18);
+      --cyan:       #00e5ff;
+      --cyan2:      #00aacc;
+      --text1:      #e8f0f8;
+      --text2:      rgba(200,220,240,0.55);
+      --opp:        #00ffa3;
+      --threat:     #ff4b6e;
+      --watch:      #ffbb00;
+    }
+
+    /* ── Page shell ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #1a1a2e;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text1);
+      min-height: 100vh;
+      padding: 48px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── Page header ─────────────────────────────────────────────── */
+    .page-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text1);
+      margin-bottom: 6px;
+    }
+    .page-subtitle {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--text2);
+      letter-spacing: 0.12em;
+      margin-bottom: 56px;
+    }
+
+    /* ── Frames row ──────────────────────────────────────────────── */
+    .frames-row {
+      display: flex;
+      gap: 48px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .frame-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    /* ── Device frame ────────────────────────────────────────────── */
+    .device {
+      width: 375px;
+      background: var(--bg);
+      border-radius: 36px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,0.12);
+      box-shadow:
+        0 0 0 6px rgba(255,255,255,0.03),
+        0 32px 80px rgba(0,0,0,0.7),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+      position: relative;
+    }
+
+    /* Dynamic Island */
+    .device::before {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 32px;
+      background: #000;
+      border-radius: 20px;
+      z-index: 100;
+    }
+
+    .device-inner {
+      padding-top: 56px; /* below notch */
+      min-height: 780px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── Top nav bar ─────────────────────────────────────────────── */
+    .nav-bar {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .nav-logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      text-shadow: 0 0 16px rgba(0,229,255,0.5);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+    }
+
+    .nav-tab {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      padding: 4px 8px;
+      border-radius: 4px;
+      color: var(--text2);
+      white-space: nowrap;
+    }
+
+    .nav-tab.active {
+      background: rgba(0,229,255,0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0,229,255,0.3);
+    }
+
+    /* ── Panel scrollable content ────────────────────────────────── */
+    .panel-content {
+      flex: 1;
+      overflow-y: auto;
+      background: var(--bg);
+      scrollbar-width: none;
+    }
+    .panel-content::-webkit-scrollbar { display: none; }
+
+    /* ── Panel header ────────────────────────────────────────────── */
+    .panel-header {
+      padding: 20px 16px 0;
+    }
+
+    .panel-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text1);
+      margin-bottom: 16px;
+      line-height: 1;
+    }
+
+    .panel-title span.accent {
+      color: var(--cyan);
+      text-shadow: 0 0 12px rgba(0,229,255,0.4);
+    }
+
+    /* ── Stats grid 2×2 ──────────────────────────────────────────── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .stat-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-num {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--cyan);
+      line-height: 1;
+      text-shadow: 0 0 20px rgba(0,229,255,0.35);
+    }
+
+    .stat-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      color: var(--text2);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── Filter rows ─────────────────────────────────────────────── */
+    .filter-section {
+      padding: 0 0 4px;
+    }
+
+    .filter-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text2);
+      padding: 0 16px;
+      margin-bottom: 6px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 0 16px 8px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .pill {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      white-space: nowrap;
+      padding: 5px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border-hi);
+      color: var(--text2);
+      background: var(--surface);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pill.active {
+      background: rgba(0,229,255,0.1);
+      border-color: rgba(0,229,255,0.4);
+      color: var(--cyan);
+    }
+
+    /* ── Divider ─────────────────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0 16px 12px;
+    }
+
+    /* ── Card list ───────────────────────────────────────────────── */
+    .card-list {
+      padding: 0 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .partner-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      transition: border-color 0.2s;
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .card-partners {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text1);
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-partners .oem {
+      color: var(--text1);
+    }
+
+    .card-partners .connector {
+      color: var(--text2);
+      font-weight: 400;
+      font-size: 13px;
+    }
+
+    .card-partners .tech {
+      color: var(--cyan2);
+    }
+
+    /* ── Status badges ───────────────────────────────────────────── */
+    .badge-status {
+      font-family: 'Space Mono', monospace;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-status.active {
+      background: rgba(0,255,163,0.12);
+      color: var(--opp);
+      border: 1px solid rgba(0,255,163,0.3);
+    }
+
+    .badge-status.pilot {
+      background: rgba(255,187,0,0.12);
+      color: var(--watch);
+      border: 1px solid rgba(255,187,0,0.3);
+    }
+
+    .badge-status.planned {
+      background: rgba(0,229,255,0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0,229,255,0.3);
+    }
+
+    /* ── Card meta row ───────────────────────────────────────────── */
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge-type {
+      font-family: 'Space Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.06em;
+      color: var(--cyan2);
+      background: rgba(0,170,204,0.1);
+      border: 1px solid rgba(0,170,204,0.2);
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    .card-meta-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      color: var(--text2);
+    }
+
+    /* ── Blurred overlay for device 2 ────────────────────────────── */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(6,9,15,0.6);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 20;
+      border-radius: 36px;
+    }
+
+    /* ── Bottom sheet ────────────────────────────────────────────── */
+    .bottom-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border-hi);
+      border-radius: 20px 20px 0 0;
+      z-index: 30;
+      padding-bottom: 32px;
+      box-shadow: 0 -24px 80px rgba(0,0,0,0.8);
+    }
+
+    .sheet-handle {
+      display: flex;
+      justify-content: center;
+      padding: 12px 0 8px;
+    }
+
+    .sheet-handle-bar {
+      width: 36px;
+      height: 4px;
+      background: var(--border-hi);
+      border-radius: 2px;
+    }
+
+    .sheet-body {
+      padding: 4px 20px 0;
+    }
+
+    .sheet-oem-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text1);
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .sheet-tech-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--cyan2);
+      margin-bottom: 16px;
+    }
+
+    .sheet-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 16px;
+    }
+
+    .sheet-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sheet-meta-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .sheet-meta-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text2);
+    }
+
+    .sheet-meta-value {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text1);
+    }
+
+    .sheet-meta-value.status-active {
+      color: var(--opp);
+    }
+
+    .sheet-section-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text2);
+      margin-bottom: 8px;
+    }
+
+    .sheet-overview-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--text2);
+      margin-bottom: 16px;
+    }
+
+    .sheet-signal-block {
+      background: rgba(0,229,255,0.05);
+      border: 1px solid rgba(0,229,255,0.15);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .sheet-signal-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+      text-shadow: 0 0 12px rgba(0,229,255,0.3);
+    }
+
+    .sheet-signal-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      line-height: 1.6;
+      color: rgba(200,220,240,0.7);
+    }
+
+    .signal-tag {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 8px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-right: 4px;
+      margin-top: 6px;
+    }
+
+    .signal-tag.opp {
+      background: rgba(0,255,163,0.1);
+      color: var(--opp);
+      border: 1px solid rgba(0,255,163,0.25);
+    }
+
+    .signal-tag.watch {
+      background: rgba(255,187,0,0.1);
+      color: var(--watch);
+      border: 1px solid rgba(255,187,0,0.25);
+    }
+
+    /* ── Annotation blocks ───────────────────────────────────────── */
+    .annotation {
+      width: 375px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-left: 3px solid var(--cyan2);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 16px;
+    }
+
+    .annotation-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan2);
+      margin-bottom: 8px;
+    }
+
+    .annotation ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .annotation ul li {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      color: var(--text2);
+      padding-left: 12px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .annotation ul li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+    }
+
+    /* ── Frame label ─────────────────────────────────────────────── */
+    .frame-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text2);
+      text-align: center;
+    }
+
+    .frame-label span {
+      color: var(--cyan);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ── Page header ────────────────────────────────────────────── -->
+  <h1 class="page-title">Partnership Tracker</h1>
+  <p class="page-subtitle">Tab 2 &nbsp;·&nbsp; Mobile layout &nbsp;·&nbsp; 375px</p>
+
+  <!-- ── Two device frames side by side ─────────────────────────── -->
+  <div class="frames-row">
+
+    <!-- ════════════════════════════════════════════════════════════
+         DEVICE 1 — Normal state: card list view
+         ════════════════════════════════════════════════════════════ -->
+    <div class="frame-col">
+      <p class="frame-label">Frame 1 &nbsp;·&nbsp; <span>Card list (normal state)</span></p>
+
+      <div class="device">
+        <div class="device-inner">
+
+          <!-- Top nav -->
+          <div class="nav-bar">
+            <div class="nav-logo">MobilitySignal</div>
+            <div class="nav-tabs">
+              <div class="nav-tab">Signal</div>
+              <div class="nav-tab active">Tracker</div>
+              <div class="nav-tab">Brief</div>
+              <div class="nav-tab">Agent</div>
+            </div>
+          </div>
+
+          <!-- Scrollable panel -->
+          <div class="panel-content">
+
+            <!-- Panel header -->
+            <div class="panel-header">
+              <div class="panel-title">
+                Partnership <span class="accent">TRACKER</span>
+              </div>
+
+              <!-- Stats 2×2 -->
+              <div class="stats-grid">
+                <div class="stat-cell">
+                  <div class="stat-num">34</div>
+                  <div class="stat-label">Partnerships</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-num">12</div>
+                  <div class="stat-label">OEMs</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-num">18</div>
+                  <div class="stat-label">Tech partners</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-num">4</div>
+                  <div class="stat-label">Regions</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TYPE filter -->
+            <div class="filter-section">
+              <div class="filter-label">Type</div>
+              <div class="filter-row">
+                <div class="pill active">All types</div>
+                <div class="pill">Voice AI</div>
+                <div class="pill">AI Platform</div>
+                <div class="pill">ADAS</div>
+                <div class="pill">AI Chip</div>
+              </div>
+            </div>
+
+            <!-- REGION filter -->
+            <div class="filter-section">
+              <div class="filter-label">Region</div>
+              <div class="filter-row">
+                <div class="pill active">All regions</div>
+                <div class="pill">Europe</div>
+                <div class="pill">North America</div>
+                <div class="pill">Asia</div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Card list -->
+            <div class="card-list">
+
+              <!-- Card 1 -->
+              <div class="partner-card">
+                <div class="card-header-row">
+                  <div class="card-partners">
+                    <span class="oem">Mercedes-Benz</span>
+                    <span class="connector"> × </span>
+                    <span class="tech">NVIDIA</span>
+                  </div>
+                  <div class="badge-status active">Active</div>
+                </div>
+                <div class="card-meta-row">
+                  <div class="badge-type">AI Platform</div>
+                  <span class="card-meta-text">Europe · 2023</span>
+                </div>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="partner-card">
+                <div class="card-header-row">
+                  <div class="card-partners">
+                    <span class="oem">Renault</span>
+                    <span class="connector"> × </span>
+                    <span class="tech">Qualcomm</span>
+                  </div>
+                  <div class="badge-status active">Active</div>
+                </div>
+                <div class="card-meta-row">
+                  <div class="badge-type">ADAS</div>
+                  <span class="card-meta-text">Europe · 2022</span>
+                </div>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="partner-card">
+                <div class="card-header-row">
+                  <div class="card-partners">
+                    <span class="oem">Toyota</span>
+                    <span class="connector"> × </span>
+                    <span class="tech">Microsoft</span>
+                  </div>
+                  <div class="badge-status pilot">Pilot</div>
+                </div>
+                <div class="card-meta-row">
+                  <div class="badge-type">AI Platform</div>
+                  <span class="card-meta-text">Asia · 2024</span>
+                </div>
+              </div>
+
+              <!-- Card 4 -->
+              <div class="partner-card">
+                <div class="card-header-row">
+                  <div class="card-partners">
+                    <span class="oem">Ford</span>
+                    <span class="connector"> × </span>
+                    <span class="tech">Mobileye</span>
+                  </div>
+                  <div class="badge-status active">Active</div>
+                </div>
+                <div class="card-meta-row">
+                  <div class="badge-type">ADAS</div>
+                  <span class="card-meta-text">North America · 2021</span>
+                </div>
+              </div>
+
+            </div><!-- /card-list -->
+
+          </div><!-- /panel-content -->
+
+        </div><!-- /device-inner -->
+      </div><!-- /device -->
+
+      <!-- Annotation block 1 -->
+      <div class="annotation">
+        <div class="annotation-title">Design decisions — Card list</div>
+        <ul>
+          <li>Desktop table replaced by card-per-row: avoids horizontal scroll and cramped columns on 375px</li>
+          <li>OEM × TechPartner name pair uses Rajdhani bold for scannability at small sizes</li>
+          <li>Status badge right-aligned in header row: thumb-friendly tap target</li>
+          <li>Horizontal pill filters scroll natively; active state uses cyan tint for clear selection feedback</li>
+          <li>2×2 stats grid gives at-a-glance KPIs without leaving the panel</li>
+          <li>Space Mono used for all labels and meta text to reinforce data-intelligence aesthetic</li>
+        </ul>
+      </div>
+
+    </div><!-- /frame-col 1 -->
+
+
+    <!-- ════════════════════════════════════════════════════════════
+         DEVICE 2 — Bottom sheet open: detail panel
+         ════════════════════════════════════════════════════════════ -->
+    <div class="frame-col">
+      <p class="frame-label">Frame 2 &nbsp;·&nbsp; <span>Bottom sheet (detail panel)</span></p>
+
+      <div class="device">
+        <div class="device-inner">
+
+          <!-- Top nav (same) -->
+          <div class="nav-bar">
+            <div class="nav-logo">MobilitySignal</div>
+            <div class="nav-tabs">
+              <div class="nav-tab">Signal</div>
+              <div class="nav-tab active">Tracker</div>
+              <div class="nav-tab">Brief</div>
+              <div class="nav-tab">Agent</div>
+            </div>
+          </div>
+
+          <!-- Dimmed card list behind overlay -->
+          <div class="panel-content" style="filter: blur(1px); pointer-events:none; user-select:none;">
+
+            <div class="panel-header">
+              <div class="panel-title">
+                Partnership <span class="accent">TRACKER</span>
+              </div>
+              <div class="stats-grid">
+                <div class="stat-cell">
+                  <div class="stat-num">34</div>
+                  <div class="stat-label">Partnerships</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-num">12</div>
+                  <div class="stat-label">OEMs</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-num">18</div>
+                  <div class="stat-label">Tech partners</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-num">4</div>
+                  <div class="stat-label">Regions</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="filter-section">
+              <div class="filter-label">Type</div>
+              <div class="filter-row">
+                <div class="pill active">All types</div>
+                <div class="pill">Voice AI</div>
+                <div class="pill">AI Platform</div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-list">
+              <div class="partner-card">
+                <div class="card-header-row">
+                  <div class="card-partners">
+                    <span class="oem">Mercedes-Benz</span>
+                    <span class="connector"> × </span>
+                    <span class="tech">NVIDIA</span>
+                  </div>
+                  <div class="badge-status active">Active</div>
+                </div>
+                <div class="card-meta-row">
+                  <div class="badge-type">AI Platform</div>
+                  <span class="card-meta-text">Europe · 2023</span>
+                </div>
+              </div>
+              <div class="partner-card">
+                <div class="card-header-row">
+                  <div class="card-partners">
+                    <span class="oem">Renault</span>
+                    <span class="connector"> × </span>
+                    <span class="tech">Qualcomm</span>
+                  </div>
+                  <div class="badge-status active">Active</div>
+                </div>
+                <div class="card-meta-row">
+                  <div class="badge-type">ADAS</div>
+                  <span class="card-meta-text">Europe · 2022</span>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /panel-content blurred -->
+
+          <!-- Scrim overlay -->
+          <div class="overlay"></div>
+
+          <!-- Bottom sheet -->
+          <div class="bottom-sheet">
+            <div class="sheet-handle">
+              <div class="sheet-handle-bar"></div>
+            </div>
+
+            <div class="sheet-body">
+
+              <!-- OEM + tech partner -->
+              <div class="sheet-oem-name">Mercedes-Benz</div>
+              <div class="sheet-tech-name">× NVIDIA Corporation</div>
+
+              <div class="sheet-divider"></div>
+
+              <!-- Meta grid 2×2 -->
+              <div class="sheet-meta-grid">
+                <div class="sheet-meta-cell">
+                  <div class="sheet-meta-label">Type</div>
+                  <div class="sheet-meta-value">AI Platform</div>
+                </div>
+                <div class="sheet-meta-cell">
+                  <div class="sheet-meta-label">Region</div>
+                  <div class="sheet-meta-value">Europe</div>
+                </div>
+                <div class="sheet-meta-cell">
+                  <div class="sheet-meta-label">Since</div>
+                  <div class="sheet-meta-value">2023</div>
+                </div>
+                <div class="sheet-meta-cell">
+                  <div class="sheet-meta-label">Status</div>
+                  <div class="sheet-meta-value status-active">Active</div>
+                </div>
+              </div>
+
+              <div class="sheet-divider"></div>
+
+              <!-- Overview -->
+              <div class="sheet-section-title">Partnership Overview</div>
+              <div class="sheet-overview-text">
+                Mercedes-Benz and NVIDIA announced a multi-year collaboration to develop an end-to-end AI-powered automated driving platform, integrating NVIDIA DRIVE into the next generation of Mercedes vehicles. The agreement covers both in-vehicle compute and data-centre training infrastructure.
+              </div>
+
+              <div class="sheet-divider"></div>
+
+              <!-- MobilitySignal Assessment -->
+              <div class="sheet-signal-block">
+                <div class="sheet-signal-title">MobilitySignal Assessment</div>
+                <div class="sheet-signal-text">
+                  High-conviction partnership with deep hardware integration. NVIDIA's dominance in automotive AI compute makes this a durable moat for Mercedes. Monitor for expansion into L3/L4 autonomy announcements in 2026.
+                </div>
+                <div>
+                  <span class="signal-tag opp">Opportunity</span>
+                  <span class="signal-tag watch">Monitor</span>
+                </div>
+              </div>
+
+            </div><!-- /sheet-body -->
+          </div><!-- /bottom-sheet -->
+
+        </div><!-- /device-inner -->
+      </div><!-- /device -->
+
+      <!-- Annotation block 2 -->
+      <div class="annotation">
+        <div class="annotation-title">Design decisions — Bottom sheet</div>
+        <ul>
+          <li>Bottom sheet pattern chosen over modal: thumb-friendly, native iOS/Android convention, leaves top nav visible</li>
+          <li>Handle bar at top communicates draggability for dismiss or expand gestures</li>
+          <li>Background cards blurred + darkened with backdrop-filter scrim: focus shifts to detail without losing context</li>
+          <li>Meta 2×2 grid mirrors the stats grid pattern for visual consistency across the panel</li>
+          <li>MobilitySignal Assessment block uses cyan accent border + subtle glow: differentiates AI-generated insight from raw data</li>
+          <li>Signal tags (Opportunity / Monitor) reuse the badge system from the card list for coherent language</li>
+        </ul>
+      </div>
+
+    </div><!-- /frame-col 2 -->
+
+  </div><!-- /frames-row -->
+
+</body>
+</html>

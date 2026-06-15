@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375, initial-scale=1">
+<title>Mockup — Tab 1 Signal Feed · Mobile</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500&display=swap');
+:root {
+  --bg: #06090f;
+  --surface: #0d1420;
+  --surface2: #111c2e;
+  --border: rgba(255,255,255,0.08);
+  --border-hi: rgba(255,255,255,0.18);
+  --cyan: #00e5ff;
+  --cyan2: #00aacc;
+  --text1: #e8f0f8;
+  --text2: rgba(200,220,240,0.55);
+  --opp: #00ffa3;
+  --threat: #ff4b6e;
+  --watch: #ffbb00;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #1a1a2e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 48px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text1);
+  gap: 20px;
+}
+h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text1);
+  text-align: center;
+}
+.subtitle {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text2);
+  text-align: center;
+}
+.device {
+  width: 375px;
+  background: var(--bg);
+  border-radius: 24px;
+  border: 2px solid rgba(0,229,255,0.2);
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(0,229,255,0.08), 0 24px 60px rgba(0,0,0,0.6);
+  position: relative;
+}
+.device-label {
+  text-align: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(0,229,255,0.5);
+  padding: 8px 0 0;
+  text-transform: uppercase;
+}
+/* Nav */
+.nav {
+  background: rgba(6,9,15,0.97);
+  border-bottom: 1px solid var(--border);
+  padding: 0 12px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo-text {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+.nav-tabs {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-tab {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text2);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0 10px;
+  height: 48px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nav-tab.active { color: var(--cyan); border-bottom-color: var(--cyan); }
+/* Panel */
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 720px;
+  overflow: hidden;
+  position: relative;
+}
+/* Header */
+.panel-header {
+  padding: 14px 14px 10px;
+  flex-shrink: 0;
+  background: var(--bg);
+}
+.panel-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.panel-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.panel-title span { color: var(--cyan); }
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--opp);
+  padding: 3px 7px;
+  border-radius: 3px;
+  border: 1px solid rgba(0,255,163,0.3);
+  background: rgba(0,255,163,0.07);
+}
+.pulse-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--opp);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+/* Stats 2x2 grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stat-n {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+.stat-n.cyan { color: var(--cyan); }
+.stat-n.opp { color: var(--opp); }
+.stat-n.threat { color: var(--threat); }
+.stat-n.watch { color: var(--watch); }
+.stat-l {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+/* Filter bar */
+.filter-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.filter-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text2);
+  flex-shrink: 0;
+  width: 52px;
+}
+.filter-pills {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-wrap: nowrap;
+  flex: 1;
+}
+.filter-pills::-webkit-scrollbar { display: none; }
+.pill {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--border-hi);
+  background: transparent;
+  color: var(--text2);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.pill.active { background: rgba(0,229,255,0.12); border-color: var(--cyan2); color: var(--cyan); }
+.pill.opp.active { background: rgba(0,255,163,0.12); border-color: var(--opp); color: var(--opp); }
+.pill.threat.active { background: rgba(255,75,110,0.12); border-color: var(--threat); color: var(--threat); }
+.pill.watch.active { background: rgba(255,187,0,0.12); border-color: var(--watch); color: var(--watch); }
+.search-wrap {
+  position: relative;
+}
+.search-wrap input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border-hi);
+  border-radius: 4px;
+  color: var(--text1);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 6px 10px 6px 28px;
+  outline: none;
+  height: 34px;
+}
+.search-icon {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text2);
+  font-size: 11px;
+  pointer-events: none;
+}
+/* Signal list */
+.signal-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0,229,255,0.15) transparent;
+}
+.signal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid transparent;
+  border-radius: 6px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.signal-card.opp { border-left-color: var(--opp); }
+.signal-card.threat { border-left-color: var(--threat); }
+.signal-card.watch { border-left-color: var(--watch); }
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.cat-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+.cat-opp { background: rgba(0,255,163,0.1); color: var(--opp); }
+.cat-threat { background: rgba(255,75,110,0.1); color: var(--threat); }
+.cat-watch { background: rgba(255,187,0,0.1); color: var(--watch); }
+.impact-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.imp-high { background: var(--threat); }
+.imp-med { background: var(--watch); }
+.imp-low { background: var(--text2); }
+.card-date {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  color: var(--text2);
+  margin-left: auto;
+}
+.card-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text1);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.card-source {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  color: var(--text2);
+  letter-spacing: 0.5px;
+}
+/* Bottom sheet overlay */
+.sheet-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+}
+.bottom-sheet {
+  background: var(--surface);
+  border-top: 1px solid var(--border-hi);
+  border-radius: 12px 12px 0 0;
+  width: 100%;
+  padding: 0 0 20px;
+  max-height: 75%;
+  overflow-y: auto;
+}
+.sheet-handle {
+  width: 36px; height: 4px;
+  border-radius: 2px;
+  background: var(--border-hi);
+  margin: 10px auto 14px;
+}
+.sheet-header {
+  padding: 0 16px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.sheet-cat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.sheet-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text1);
+  line-height: 1.4;
+  padding: 0 16px 10px;
+}
+.sheet-body {
+  padding: 10px 16px;
+}
+.sheet-field-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 4px;
+}
+.sheet-field-val {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: var(--text1);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.sheet-divider { height: 1px; background: var(--border); margin: 8px 0; }
+/* Annotation */
+.annotation {
+  background: rgba(0,229,255,0.07);
+  border-left: 2px solid var(--cyan2);
+  border-radius: 0 4px 4px 0;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text2);
+  line-height: 1.6;
+  max-width: 375px;
+  width: 100%;
+}
+.annotation strong { color: var(--cyan); }
+</style>
+</head>
+<body>
+
+<h1>Signal Feed</h1>
+<div class="subtitle">Tab 1 · Mobile layout · 375px</div>
+
+<div class="device">
+  <div class="device-label">375px · État normal</div>
+  <div class="nav">
+    <div class="nav-logo-text">MobilitySignal</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active">Signal<span style="margin-left:5px;background:rgba(0,229,255,0.15);color:var(--cyan);font-size:7px;padding:1px 4px;border-radius:2px">20</span></button>
+      <button class="nav-tab">Tracker</button>
+      <button class="nav-tab">Brief</button>
+      <button class="nav-tab">Agent</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <!-- Header -->
+    <div class="panel-header">
+      <div class="panel-title-row">
+        <div class="panel-title">Signal <span>Feed</span></div>
+        <div class="live-badge"><div class="pulse-dot"></div>Live</div>
+      </div>
+      <!-- Stats 2x2 -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-n cyan">20</div>
+          <div class="stat-l">Total signals</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-n opp">8</div>
+          <div class="stat-l">Opportunities</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-n threat">6</div>
+          <div class="stat-l">Risks</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-n watch">6</div>
+          <div class="stat-l">Watch</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search signals…">
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Category</span>
+        <div class="filter-pills">
+          <button class="pill active">All</button>
+          <button class="pill opp">Opportunity</button>
+          <button class="pill threat">Risk</button>
+          <button class="pill watch">Watch</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Impact</span>
+        <div class="filter-pills">
+          <button class="pill active">All</button>
+          <button class="pill">High</button>
+          <button class="pill">Medium</button>
+          <button class="pill">Low</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signal list -->
+    <div class="signal-list">
+      <div class="signal-card opp">
+        <div class="card-top">
+          <span class="cat-badge cat-opp">Opportunity</span>
+          <div class="impact-dot imp-high"></div>
+          <span style="font-family:'Space Mono',monospace;font-size:8px;color:var(--threat)">HIGH</span>
+          <span class="card-date">Feb 14</span>
+        </div>
+        <div class="card-title">BYD surpasses Tesla in global EV deliveries</div>
+        <div class="card-source">Reuters · EV Market</div>
+      </div>
+      <div class="signal-card threat">
+        <div class="card-top">
+          <span class="cat-badge cat-threat">Risk</span>
+          <div class="impact-dot imp-high"></div>
+          <span style="font-family:'Space Mono',monospace;font-size:8px;color:var(--threat)">HIGH</span>
+          <span class="card-date">Feb 12</span>
+        </div>
+        <div class="card-title">EU tightens CO₂ targets for fleet operators</div>
+        <div class="card-source">Financial Times · Regulation</div>
+      </div>
+      <div class="signal-card watch">
+        <div class="card-top">
+          <span class="cat-badge cat-watch">Watch</span>
+          <div class="impact-dot imp-med"></div>
+          <span style="font-family:'Space Mono',monospace;font-size:8px;color:var(--watch)">MED</span>
+          <span class="card-date">Feb 10</span>
+        </div>
+        <div class="card-title">Solid-state battery milestone by Samsung SDI</div>
+        <div class="card-source">Bloomberg · Battery Tech</div>
+      </div>
+      <div class="signal-card opp">
+        <div class="card-top">
+          <span class="cat-badge cat-opp">Opportunity</span>
+          <div class="impact-dot imp-med"></div>
+          <span style="font-family:'Space Mono',monospace;font-size:8px;color:var(--watch)">MED</span>
+          <span class="card-date">Feb 9</span>
+        </div>
+        <div class="card-title">Volkswagen doubles EV investment in MENA region</div>
+        <div class="card-source">Reuters · Investment</div>
+      </div>
+      <div class="signal-card threat">
+        <div class="card-top">
+          <span class="cat-badge cat-threat">Risk</span>
+          <div class="impact-dot imp-low"></div>
+          <span style="font-family:'Space Mono',monospace;font-size:8px;color:var(--text2)">LOW</span>
+          <span class="card-date">Feb 8</span>
+        </div>
+        <div class="card-title">Supply chain disruptions hit Tier-1 chip suppliers</div>
+        <div class="card-source">Nikkei · Supply Chain</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="annotation">
+  <strong>État normal :</strong> Stats en grille 2×2. Filtres Category + Impact en lignes séparées avec labels courts. Cards en pleine largeur avec bordure gauche colorée par catégorie.
+</div>
+
+<!-- Device 2 : bottom sheet ouvert -->
+<div class="device" style="margin-top:12px">
+  <div class="device-label">375px · Détail signal (bottom sheet)</div>
+  <div class="nav">
+    <div class="nav-logo-text">MobilitySignal</div>
+    <div class="nav-tabs">
+      <button class="nav-tab active">Signal</button>
+      <button class="nav-tab">Tracker</button>
+      <button class="nav-tab">Brief</button>
+      <button class="nav-tab">Agent</button>
+    </div>
+  </div>
+  <div class="panel">
+    <!-- Header -->
+    <div class="panel-header">
+      <div class="panel-title-row">
+        <div class="panel-title">Signal <span>Feed</span></div>
+        <div class="live-badge"><div class="pulse-dot"></div>Live</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-n cyan">20</div><div class="stat-l">Total</div></div>
+        <div class="stat-card"><div class="stat-n opp">8</div><div class="stat-l">Opportunities</div></div>
+        <div class="stat-card"><div class="stat-n threat">6</div><div class="stat-l">Risks</div></div>
+        <div class="stat-card"><div class="stat-n watch">6</div><div class="stat-l">Watch</div></div>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Search signals…"></div>
+      <div class="filter-row">
+        <span class="filter-label">Category</span>
+        <div class="filter-pills">
+          <button class="pill active">All</button>
+          <button class="pill opp">Opportunity</button>
+          <button class="pill threat">Risk</button>
+          <button class="pill watch">Watch</button>
+        </div>
+      </div>
+    </div>
+    <!-- List (dimmed behind overlay) -->
+    <div class="signal-list" style="filter:blur(1px);opacity:0.4;pointer-events:none">
+      <div class="signal-card opp">
+        <div class="card-top"><span class="cat-badge cat-opp">Opportunity</span><div class="impact-dot imp-high"></div></div>
+        <div class="card-title">BYD surpasses Tesla in global EV deliveries</div>
+      </div>
+      <div class="signal-card threat">
+        <div class="card-top"><span class="cat-badge cat-threat">Risk</span><div class="impact-dot imp-high"></div></div>
+        <div class="card-title">EU tightens CO₂ targets for fleet operators</div>
+      </div>
+    </div>
+    <!-- Bottom sheet overlay -->
+    <div class="sheet-overlay">
+      <div class="bottom-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <div class="sheet-cat-row">
+            <span class="cat-badge cat-opp">Opportunity</span>
+            <div class="impact-dot imp-high" style="margin-left:4px"></div>
+            <span style="font-family:'Space Mono',monospace;font-size:8px;color:var(--threat)">HIGH IMPACT</span>
+            <span style="font-family:'Space Mono',monospace;font-size:8px;color:var(--text2);margin-left:auto">Feb 14</span>
+          </div>
+        </div>
+        <div class="sheet-title">BYD surpasses Tesla in global EV deliveries for the first time</div>
+        <div class="sheet-body">
+          <div class="sheet-divider"></div>
+          <div class="sheet-field-label">Source</div>
+          <div class="sheet-field-val">Reuters · EV Market</div>
+          <div class="sheet-field-label">Summary</div>
+          <div class="sheet-field-val">BYD reported 526k deliveries in Q4, eclipsing Tesla's 485k units. Analysts cite competitive pricing and stronger APAC distribution as key drivers.</div>
+          <div class="sheet-field-label">MobilitySignal Assessment</div>
+          <div class="sheet-field-val" style="color:var(--cyan2);font-size:11px">Competitive pressure is accelerating. Regional OEMs should reassess EV positioning strategy before H2 2025 planning cycle.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="annotation">
+  <strong>Bottom sheet :</strong> Slide-up depuis le bas. Fond dimmed + flou. Handle en haut. Contenu : catégorie + impact + date → titre → source → résumé → assessment MobilitySignal. Fermeture par swipe-down ou tap overlay.
+</div>
+
+</body>
+</html>

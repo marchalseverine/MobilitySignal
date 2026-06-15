@@ -1,0 +1,19 @@
+project_id = "mobilitysignal"
+
+[functions.brief]
+verify_jwt = false
+
+[functions.extract-partnership]
+verify_jwt = false
+
+[functions.enrich-scan]
+verify_jwt = false
+
+[functions.agent-run]
+verify_jwt = false
+
+[functions.sync-sheet]
+verify_jwt = false
+
+[functions.signals-refresh]
+verify_jwt = false
