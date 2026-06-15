@@ -8,12 +8,12 @@ import { RouterLink } from 'vue-router'
     <div class="presentation-frame-wrap">
       <iframe
         src="/presentation.html"
-        title="root_ × MobilitySignal presentation"
+        title="root_ × Mobility Signal Intelligence presentation"
         class="presentation-iframe"
       />
     </div>
     <RouterLink to="/signal" class="presentation-demo-cta">
-      MobilitySignal (Demo)
+      Mobility Signal Intelligence (Demo)
     </RouterLink>
   </div>
 </template>

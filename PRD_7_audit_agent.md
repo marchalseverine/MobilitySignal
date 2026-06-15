@@ -1,5 +1,5 @@
 Contexte produit
-Projet : mobility-signal — Agent d'intelligence de marché automatisé pour MobilitySignal Group.
+Projet : mobility-signal — Agent d'intelligence de marché automatisé pour Mobility Signal Intelligence Group.
 État actuel : Local uniquement. Les clés API (OpenAI, Resend, NewsData, GNews) sont en .env local — cela est intentionnel à ce stade. Elles seront configurées comme variables d'environnement sur Railway lors du déploiement.
 Objectif : Assainir le projet, le publier sur un dépôt GitHub privé, puis déployer le backend sur Railway.
 
@@ -153,7 +153,7 @@ Comment accéder à l'interface
 #ChangementPrioritéFichiers1Cron → 10h30 quotidienHAUTEscheduler.js2Signaux configurables 1-10HAUTEwatchlists.json, agent.js, AgentView.vue3NewsData + GNews en parallèleHAUTErunner.js, normalizer.js4Affichage source [NewsData]/[GNews]HAUTEnormalizer.js, emailDelivery.js, slackDelivery.js5Validation signaux avant promptHAUTENouveau validateSignals.js, runner.js6Renommage claudeApiKey → openaiApiKeyMOYENNEwatchlists.json, runner.js, agent.js, agentService.ts7.gitignore vérifiéHAUTE.gitignore8Décision SQLite vs PostgreSQLHAUTEhistory/store.js9README à jourMOYENNEREADME.md
 
 4. Phase 2 — Avant de partager l'URL publiquement
-Ces items ne bloquent pas le déploiement Railway (Phase 1), mais doivent être complétés avant de partager l'URL avec MobilitySignal ou toute autre partie.
+Ces items ne bloquent pas le déploiement Railway (Phase 1), mais doivent être complétés avant de partager l'URL avec Mobility Signal Intelligence ou toute autre partie.
 4.1 Authentification sur les endpoints API
 Pourquoi : Les routes /api/agent/run et /api/agent/config permettent actuellement à n'importe qui de déclencher l'agent ou modifier la configuration.
 Attendu :

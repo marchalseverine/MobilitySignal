@@ -455,7 +455,7 @@ onBeforeUnmount(() => {
         </ul>
       </div>
       <p class="info-modal-note">
-        Filter by type and region, combine filters, or search by name. Click a row to see the full partnership overview and MobilitySignal assessment.
+        Filter by type and region, combine filters, or search by name. Click a row to see the full partnership overview and Mobility Signal Intelligence assessment.
       </p>
     </BaseModal>
 
@@ -1061,7 +1061,7 @@ onBeforeUnmount(() => {
           </section>
 
           <section class="detail-assessment-block">
-            <h3 class="detail-assessment-title">MOBILITYSIGNAL SIGNAL ASSESSMENT</h3>
+            <h3 class="detail-assessment-title">MOBILITY SIGNAL INTELLIGENCE ASSESSMENT</h3>
             <p class="detail-assessment-text">
               {{ selected.signal ?? ASSESSMENT_BY_TYPE[selected.type] ?? '' }}
             </p>

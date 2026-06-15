@@ -1,4 +1,4 @@
--- MobilitySignal — seed data
+-- Mobility Signal Intelligence — seed data
 -- Demo data so the app works immediately after deploy.
 -- Source: backend/data/signals.fallback.json, backend/data/partnerships.json
 
@@ -23,7 +23,7 @@ insert into signals (title, source, time, classification, tags, summary, impact)
 ('EU Digital Vehicle Data Regulation: 2027 framework confirmed', 'EUR-Lex', '2w ago', 'WATCH', ARRAY['EV','Regulation','Data'], 'European regulation on connected vehicle data sets new standards for access and portability — reshaping how automotive data can be monetized.', 'HIGH'),
 ('Ford × IBM Watson: predictive analytics expansion', 'Ford Media', '2w ago', 'WATCH', ARRAY['OEM','AI Platform','Data'], 'Ford deploys Watson across its global supply chain for stock forecasting and quality anomaly detection, reducing operational blind spots.', 'MEDIUM'),
 ('Android Automotive OS reaches 18M active vehicles', 'Google I/O', '2w ago', 'THREAT', ARRAY['OEM','GenAI','Ecosystem'], 'Google''s vehicle OS adoption accelerates, threatening the software sovereignty of OEMs not yet in the Android Automotive ecosystem.', 'HIGH'),
-('MobilitySignal Intelligence featured in Mobility News Podcast', 'Mobility News', '3w ago', 'OPPORTUNITY', ARRAY['MobilitySignal','Brand','Intelligence','OEM'], 'MobilitySignal Intelligence cited as a sector reference for automotive market analytics in a widely distributed episode — strong brand signal.', 'LOW'),
+('Mobility Signal Intelligence featured in Mobility News Podcast', 'Mobility News', '3w ago', 'OPPORTUNITY', ARRAY['Mobility Signal Intelligence','Brand','Intelligence','OEM'], 'Mobility Signal Intelligence cited as a sector reference for automotive market analytics in a widely distributed episode — strong brand signal.', 'LOW'),
 ('BMW iDrive 9 AI scores highest satisfaction in luxury segment', 'Consumer Reports', '3w ago', 'WATCH', ARRAY['OEM','UX','GenAI'], 'BMW wins top infotainment experience score in the premium segment, powered by context-aware AI integration across its lineup.', 'MEDIUM'),
 ('Waymo OEM licensing model gains traction in Europe', 'FT Automotive', '3w ago', 'WATCH', ARRAY['OEM','ADAS','Autonomous'], 'Waymo is exploring licensing agreements with 3 European OEMs, shifting its distribution model and changing the autonomous stack landscape.', 'MEDIUM'),
 ('AI dealer agents: 60% of EU dealerships piloting by end of 2026', 'Capgemini Invent', '4w ago', 'OPPORTUNITY', ARRAY['Dealership','GenAI','Sales'], 'Capgemini projects majority adoption of AI agents in European dealerships within 12 months — the digital-to-physical transition is accelerating.', 'HIGH');
@@ -43,5 +43,5 @@ on conflict (id) do nothing;
 -- ---------------------------------------------------------------------------
 
 insert into watchlists (id, name, active, schedule, schedule_preset, queries, filters, delivery) values
-('mobility-default', 'MobilitySignal Intelligence — Default', true, '0 7 * * 1-5', 'daily', ARRAY['automotive AI partnership','OEM GenAI']::text[], '{"minImpact":"MEDIUM"}'::jsonb, '{}'::jsonb)
+('mobility-default', 'Mobility Signal Intelligence — Default', true, '0 7 * * 1-5', 'daily', ARRAY['automotive AI partnership','OEM GenAI']::text[], '{"minImpact":"MEDIUM"}'::jsonb, '{}'::jsonb)
 on conflict (id) do nothing;

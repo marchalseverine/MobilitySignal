@@ -1,4 +1,4 @@
-## PRD‑05 — MobilitySignal: Data Integration Layer
+## PRD‑05 — Mobility Signal Intelligence: Data Integration Layer
 
 > Version 1.0 · Author: root_ · March 5, 2026
 > Scope: API integrations, backend proxy, data normalisation, Vue service layer
@@ -1091,4 +1091,4 @@ Si la marge devient insuffisante : réduire à 3 queries ou passer TTL à 2h.
 
 ---
 
-*Document : MobilitySignal PRD‑05 — Data Integration Layer · root_ · hello@tryroot.io · tryroot.io*
+*Document : Mobility Signal Intelligence PRD‑05 — Data Integration Layer · root_ · hello@tryroot.io · tryroot.io*

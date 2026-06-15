@@ -134,7 +134,7 @@ export async function saveAgentConfig(
 ): Promise<void> {
   const row = {
     id: body.id ?? DEFAULT_WATCHLIST_ID,
-    name: body.name ?? 'MobilitySignal Intelligence — Default',
+    name: body.name ?? 'Mobility Signal Intelligence — Default',
     active: body.active ?? true,
     schedule: body.schedule ?? '0 7 * * 1-5',
     schedule_preset: body.schedulePreset ?? 'daily',

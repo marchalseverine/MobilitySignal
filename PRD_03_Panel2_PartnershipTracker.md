@@ -1,4 +1,4 @@
-## PRD‑03 — MobilitySignal Panel 2: Partnership Tracker
+## PRD‑03 — Mobility Signal Intelligence Panel 2: Partnership Tracker
 
 > Version 1.0 · Author: root_ · March 5, 2026  
 > Scope: Panel 2 UI, partnership data model, filters, sliding detail panel
@@ -9,7 +9,7 @@
 
 #### 1.1 Global context
 
-- MobilitySignal is a **Vue 3 intelligence dashboard application** (SPA) living alongside an existing confidential portal and presentation.
+- Mobility Signal Intelligence is a **Vue 3 intelligence dashboard application** (SPA) living alongside an existing confidential portal and presentation.
 - Panel 2 is one of three modules:
   1. Panel 1 — Signal Feed.
   2. **Panel 2 — Partnership Tracker** (this PRD).
@@ -245,7 +245,7 @@ Content:
 3. Description:
    - Full description (`desc`) in DM Sans.
 4. Assessment:
-   - An “MobilitySignal Assessment” block that provides a short strategic framing in English for this partnership.
+   - An “Mobility Signal Intelligence Assessment” block that provides a short strategic framing in English for this partnership.
    - Text is derived via helper `getAssessment(partnership.type)`.
 
 #### 6.3 `getAssessment()` behaviour

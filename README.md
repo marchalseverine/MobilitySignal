@@ -1,4 +1,4 @@
-# MobilitySignal
+# Mobility Signal Intelligence
 
 Automotive market-intelligence dashboard — **Vue 3 + TypeScript + Vite** frontend on a
 **100% Supabase** backend (Postgres + Edge Functions). Four panels: Signal Feed,

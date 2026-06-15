@@ -1,4 +1,4 @@
-# Justificación de Precio — MobilitySignal Intelligence Dashboard
+# Justificación de Precio — Mobility Signal Intelligence Dashboard
 
 > **Documento confidencial** · Preparado por root_ · Marzo 2026
 > Versión 1.0 · Uso interno: defensa de propuesta comercial
@@ -7,7 +7,7 @@
 
 ## Resumen ejecutivo
 
-**MobilitySignal** es un producto de inteligencia de mercado construido con tecnología de vanguardia, integración de IA generativa y un diseño de nivel profesional. Este documento justifica el precio del proyecto funcionalidad por funcionalidad, comparando con tarifas de mercado estándar y contextualizando el valor diferencial de un equipo AI-native.
+**Mobility Signal Intelligence** es un producto de inteligencia de mercado construido con tecnología de vanguardia, integración de IA generativa y un diseño de nivel profesional. Este documento justifica el precio del proyecto funcionalidad por funcionalidad, comparando con tarifas de mercado estándar y contextualizando el valor diferencial de un equipo AI-native.
 
 ### Rango de precio defendido
 
@@ -194,7 +194,7 @@ Un equipo AI-native entrega en **2–5 días lo que una agencia estándar tarda 
 | Elemento | Complejidad | Precio de mercado estimado | Justificación |
 |---|---|---|---|
 | Llamada POST directa desde navegador (browser-side) | 🔴 Expert | 3 000 € | Header `anthropic-dangerous-direct-browser-access`, gestión de CORS, sin backend intermediario |
-| Construcción dinámica del prompt (persona + contexto + señales) | 🔴 Expert | 4 500 € | Prompt engineering: persona de analista senior, contexto MobilitySignal, serialización estructurada de N señales seleccionadas con todos sus campos, instrucciones de formato markdown estrictas |
+| Construcción dinámica del prompt (persona + contexto + señales) | 🔴 Expert | 4 500 € | Prompt engineering: persona de analista senior, contexto Mobility Signal Intelligence, serialización estructurada de N señales seleccionadas con todos sus campos, instrucciones de formato markdown estrictas |
 | Validación de precondiciones (0 señales → alert, 0 API key → modal) | 🟧 Avanzado | 800 € | UX sin fricciones, sin llamadas API innecesarias |
 | Estado de carga (botón disabled + shimmer skeleton) | 🟧 Avanzado | 1 000 € | Loading state completo: botón, texto, animación de skeleton |
 | Timeout de 30 segundos + manejo de error | 🟧 Avanzado | 1 200 € | Nunca deja la UI en estado "stuck", reset garantizado |
@@ -349,7 +349,7 @@ Un equipo AI-native entrega en **2–5 días lo que una agencia estándar tarda 
 
 ## El factor AI-native: prima por velocidad
 
-Un prototipo funcional como **MobilitySignal fue construido en 72 horas**. Esto no es un truco de magia: es el resultado de dominar herramientas de IA generativa para cada fase del ciclo de desarrollo.
+Un prototipo funcional como **Mobility Signal Intelligence fue construido en 72 horas**. Esto no es un truco de magia: es el resultado de dominar herramientas de IA generativa para cada fase del ciclo de desarrollo.
 
 ### Cómo se traduce esto en valor para el cliente
 
@@ -364,7 +364,7 @@ Un prototipo funcional como **MobilitySignal fue construido en 72 horas**. Esto 
 
 ---
 
-## Impacto estratégico para MobilitySignal: retorno de inversión
+## Impacto estratégico para Mobility Signal Intelligence: retorno de inversión
 
 ### ¿Qué habilita este producto?
 
@@ -375,7 +375,7 @@ Un prototipo funcional como **MobilitySignal fue construido en 72 horas**. Esto 
 | Generación de briefs ejecutivos en segundos (antes: 2–4 horas/analista) | 100–200 horas/año recuperadas |
 | Prototipo de producto para demostrar capacidades a clientes finales | Valor comercial directo (upsell, retención de clientes) |
 
-**La inversión en MobilitySignal se amortiza en menos de 6 meses solo por ahorro en recursos de inteligencia.**
+**La inversión en Mobility Signal Intelligence se amortiza en menos de 6 meses solo por ahorro en recursos de inteligencia.**
 
 ---
 

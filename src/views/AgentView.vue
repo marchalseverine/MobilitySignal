@@ -244,7 +244,7 @@ const kpiAvgDuration = computed(() => {
   return formatDuration(Math.round(total / historyRuns.value.length))
 })
 
-// Mobile tab state (PRD Tab 4: MobilitySignal Intelligence)
+// Mobile tab state (PRD Tab 4: Mobility Signal Intelligence)
 const isMobile = ref(false)
 const activeMobilePanel = ref<'config' | 'history'>('config')
 
@@ -336,7 +336,7 @@ function buildPayload() {
   if (classifications.value.WATCH) cls.push('WATCH')
   const recipients = emailRecipients.value.split(',').map((s) => s.trim()).filter(Boolean)
   return {
-    name: watchlist.value?.name || 'MobilitySignal Intelligence — Default',
+    name: watchlist.value?.name || 'Mobility Signal Intelligence — Default',
     active: agentActive.value,
     schedule: cron,
     schedulePreset: schedulePreset.value,
@@ -348,7 +348,7 @@ function buildPayload() {
       maxSignals: 10,
     },
     delivery: {
-      email: { enabled: emailEnabled.value, recipients, subject: 'MobilitySignal Brief — {{date}}' },
+      email: { enabled: emailEnabled.value, recipients, subject: 'Mobility Signal Intelligence Brief — {{date}}' },
       slack: { enabled: slackEnabled.value, webhookUrl: slackWebhook.value || 'SLACK_WEBHOOK_URL', channel: '#mobility-signal' },
       webhook: { enabled: webhookEnabled.value, url: webhookUrl.value },
     },
@@ -498,7 +498,7 @@ function formatRunTime(iso: string) {
 
 /** Nom d’affichage pour une run (mobile + tablette history card) */
 function runDisplayName(r: HistoryRun, index: number) {
-  const name = r.watchlistName || 'MobilitySignal Intelligence'
+  const name = r.watchlistName || 'Mobility Signal Intelligence'
   const num = (historyRuns.value.length - index) || 1
   return `${name} · #${num}`
 }
@@ -1649,7 +1649,7 @@ onBeforeUnmount(() => {
   .run-dur { display: none; }
 }
 
-/* ═══ PRD Tab 4: MobilitySignal Intelligence — Mobile + tablette (< 1024px) ═══ */
+/* ═══ PRD Tab 4: Mobility Signal Intelligence — Mobile + tablette (< 1024px) ═══ */
 /* Header mobile unifié (titre + toggle + KPI) — visible sur mobile et tablette */
 .agent-panel-header-mobile {
   display: none;

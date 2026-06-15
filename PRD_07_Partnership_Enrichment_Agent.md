@@ -1,4 +1,4 @@
-## PRD‑07 — MobilitySignal: Partnership Enrichment Agent
+## PRD‑07 — Mobility Signal Intelligence: Partnership Enrichment Agent
 
 > Version 1.0 · Author: root_ · March 7, 2026
 > Scope: Agent autonome d'enrichissement du Partnership Tracker (Panel 2)
@@ -247,7 +247,7 @@ If a valid partnership exists:
   "year": number — year of announcement (use ${new Date().getFullYear()} if not specified),
   "status": "one of: Active | Announced | Pilot | Expanded",
   "description": "string — 1-2 sentences, factual, no marketing language",
-  "signal": "string — 1 sentence, strategic implication for MobilitySignal Intelligence clients",
+  "signal": "string — 1 sentence, strategic implication for Mobility Signal Intelligence clients",
   "source": "string — publication name + month/year"
 }
 
@@ -708,4 +708,4 @@ fs.copyFileSync('data/partnerships.json', 'data/partnerships.backup.json');
 
 ---
 
-*Document : MobilitySignal PRD‑07 — Partnership Enrichment Agent · root_ · hello@tryroot.io · tryroot.io*
+*Document : Mobility Signal Intelligence PRD‑07 — Partnership Enrichment Agent · root_ · hello@tryroot.io · tryroot.io*

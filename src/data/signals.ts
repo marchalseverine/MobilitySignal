@@ -199,13 +199,13 @@ export const signals: Signal[] = [
   },
   {
     id: 17,
-    title: 'MobilitySignal Intelligence featured in Mobility News Podcast',
+    title: 'Mobility Signal Intelligence featured in Mobility News Podcast',
     source: 'Mobility News',
     time: '3w ago',
     classification: 'OPPORTUNITY',
-    tags: ['MobilitySignal', 'Brand', 'Intelligence', 'OEM'],
+    tags: ['Mobility Signal Intelligence', 'Brand', 'Intelligence', 'OEM'],
     summary:
-      "MobilitySignal Intelligence cited as a sector reference for automotive market analytics in a widely distributed episode — strong brand signal.",
+      "Mobility Signal Intelligence cited as a sector reference for automotive market analytics in a widely distributed episode — strong brand signal.",
     impact: 'LOW',
   },
   {

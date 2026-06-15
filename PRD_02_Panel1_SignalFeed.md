@@ -9,7 +9,7 @@
 
 ### ¿Qué es el Signal Feed?
 
-El Signal Feed es el **panel de vigilancia de mercado** de MobilitySignal. Agrega automáticamente artículos de noticias provenientes de 3 fuentes de API externas (NewsData.io, GNews, NewsAPI), los normaliza, clasifica y muestra en forma de tarjetas interactivas.
+El Signal Feed es el **panel de vigilancia de mercado** de Mobility Signal Intelligence. Agrega automáticamente artículos de noticias provenientes de 3 fuentes de API externas (NewsData.io, GNews, NewsAPI), los normaliza, clasifica y muestra en forma de tarjetas interactivas.
 
 ### Lo que ve el usuario
 

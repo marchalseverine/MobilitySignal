@@ -100,7 +100,7 @@ function onConfirm() {
             <textarea v-model="form.description" class="pce-textarea" rows="2" />
           </div>
           <div class="pce-row">
-            <label class="pce-label">MobilitySignal</label>
+            <label class="pce-label">Mobility Signal Intelligence</label>
             <textarea v-model="form.signal" class="pce-textarea" rows="2" />
           </div>
         </div>

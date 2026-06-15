@@ -12,7 +12,7 @@ const hideShellNav = () => route.name === 'signal'
       <div class="shell-nav-left">
         <div class="shell-logo">
           <span class="shell-logo-mark">root_</span>
-          <span class="shell-logo-text">MobilitySignal</span>
+          <span class="shell-logo-text">Mobility Signal Intelligence</span>
         </div>
         <div class="shell-nav-links">
           <RouterLink
@@ -20,7 +20,7 @@ const hideShellNav = () => route.name === 'signal'
             class="shell-nav-link"
             active-class="shell-nav-link-active"
           >
-            MobilitySignal (demo)
+            Mobility Signal Intelligence (demo)
           </RouterLink>
         </div>
       </div>

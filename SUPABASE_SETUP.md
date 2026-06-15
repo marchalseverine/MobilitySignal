@@ -1,4 +1,4 @@
-# MobilitySignal — Supabase backend setup
+# Mobility Signal Intelligence — Supabase backend setup
 
 The backend is **100% Supabase**: Postgres (data) + Edge Functions (LLM / news ingestion).
 There is no server to host. The Vue frontend talks to Supabase directly via `supabase-js`.

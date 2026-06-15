@@ -1,4 +1,4 @@
-## PRD‑06 — MobilitySignal: Intelligence Agent
+## PRD‑06 — Mobility Signal Intelligence: Intelligence Agent
 
 > Version 1.0 · Author: root_ · March 5, 2026
 > Scope: Agent autonome de veille, watchlists, génération automatique de briefs, canaux de livraison
@@ -30,7 +30,7 @@
 
 #### 1.1 De la démo au produit
 
-MobilitySignal (PRD‑01 à 05) est aujourd'hui un **dashboard interactif** : un analyste ouvre l'outil, filtre les signals, sélectionne ceux qui l'intéressent, clique "Generate Brief", lit le résultat.
+Mobility Signal Intelligence (PRD‑01 à 05) est aujourd'hui un **dashboard interactif** : un analyste ouvre l'outil, filtre les signals, sélectionne ceux qui l'intéressent, clique "Generate Brief", lit le résultat.
 
 C'est puissant pour une démo. Mais pour une équipe d'intelligence qui travaille tous les jours, c'est encore une tâche manuelle. L'agent supprime cette friction.
 
@@ -51,7 +51,7 @@ C'est l'argument de bascule qui transforme la conversation commerciale.
 Sans l'agent : *"Voilà ce qu'on peut construire pour vos clients."*
 Avec l'agent : *"Voilà ce qu'on peut activer pour vous dès la semaine prochaine."*
 
-MobilitySignal Intelligence devient le premier client réel d'MobilitySignal — pas juste le destinataire d'une démo.
+Mobility Signal Intelligence devient le premier client réel d'Mobility Signal Intelligence — pas juste le destinataire d'une démo.
 
 #### 1.4 Périmètre de ce PRD
 
@@ -67,18 +67,18 @@ Ce PRD définit :
 
 ### 2. Ce que l'agent fait
 
-En une phrase : **chaque matin, l'agent fetch les derniers signals sur les thèmes configurés, sélectionne automatiquement les plus pertinents selon les watchlists d'MobilitySignal, génère un brief avec Claude, et le livre là où l'équipe le consomme.**
+En une phrase : **chaque matin, l'agent fetch les derniers signals sur les thèmes configurés, sélectionne automatiquement les plus pertinents selon les watchlists d'Mobility Signal Intelligence, génère un brief avec Claude, et le livre là où l'équipe le consomme.**
 
 #### 2.1 Exemple de run quotidien
 
 ```
 07:00 — Cron déclenche le run quotidien
-07:00:01 — Fetch NewsData.io sur les 5 queries de la watchlist "MobilitySignal Default"
+07:00:01 — Fetch NewsData.io sur les 5 queries de la watchlist "Mobility Signal Intelligence Default"
 07:00:08 — 47 articles récupérés, dédupliqués → 34 uniques
 07:00:09 — Normalisation → 20 signals classifiés
 07:00:09 — Scoring : 6 signals HIGH impact identifiés
 07:00:10 — Filtre watchlist : 8 signals correspondent aux thèmes surveillés
-07:00:10 — Prompt construit avec les 8 signals + contexte MobilitySignal
+07:00:10 — Prompt construit avec les 8 signals + contexte Mobility Signal Intelligence
 07:00:12 — Appel Claude API → brief généré (markdown)
 07:00:13 — Brief envoyé par email à intelligence@mobilitysignal.example.com
 07:00:13 — Brief posté dans #mobility-signal Slack
@@ -168,7 +168,7 @@ better-sqlite3     → stockage de l'historique (léger, zero-config, fichier lo
 
 ### 4. Watchlists — configuration des thèmes surveillés
 
-Une watchlist est un ensemble de règles qui définit **quels signals intéressent MobilitySignal**. Elle est configurable dans l'interface du dashboard.
+Une watchlist est un ensemble de règles qui définit **quels signals intéressent Mobility Signal Intelligence**. Elle est configurable dans l'interface du dashboard.
 
 #### 4.1 Structure d'une watchlist
 
@@ -178,7 +178,7 @@ Une watchlist est un ensemble de règles qui définit **quels signals intéresse
   "watchlists": [
     {
       "id": "mobility-default",
-      "name": "MobilitySignal Intelligence — Default",
+      "name": "Mobility Signal Intelligence — Default",
       "active": true,
       "schedule": "0 7 * * 1-5",  // Lundi-vendredi à 7h
       "queries": [
@@ -199,7 +199,7 @@ Une watchlist est un ensemble de règles qui définit **quels signals intéresse
         "email": {
           "enabled": true,
           "recipients": ["intelligence@mobilitysignal.example.com", "ceo@mobilitysignal.example.com"],
-          "subject": "MobilitySignal Brief — {{date}}"
+          "subject": "Mobility Signal Intelligence Brief — {{date}}"
         },
         "slack": {
           "enabled": true,
@@ -362,7 +362,7 @@ Signal ${s.id} [${s.classification} · ${s.impact} IMPACT]:
 `).join('\n');
 
   return `
-You are the intelligence engine behind MobilitySignal, an automated market intelligence system for MobilitySignal Intelligence — the data & market intelligence division of MobilitySignal Group.
+You are the intelligence engine behind Mobility Signal Intelligence, an automated market intelligence system for Mobility Signal Intelligence — the data & market intelligence division of Mobility Signal Intelligence Group.
 
 Today is ${date}.
 
@@ -446,7 +446,7 @@ export async function sendBriefEmail(brief, signals, watchlist, runId) {
   const subject = watchlist.delivery.email.subject.replace('{{date}}', date);
 
   const result = await resend.emails.send({
-    from: 'MobilitySignal <signal@tryroot.io>',
+    from: 'Mobility Signal Intelligence <signal@tryroot.io>',
     to: watchlist.delivery.email.recipients,
     subject,
     html,
@@ -457,7 +457,7 @@ export async function sendBriefEmail(brief, signals, watchlist, runId) {
 ```
 
 **Format HTML de l'email :**
-- En-tête avec logo "MOBILITYSIGNAL SIGNAL" + date du run
+- En-tête avec logo "MOBILITY SIGNAL INTELLIGENCE" + date du run
 - Brief en texte formaté (sections, bullets)
 - Encadré "Strategic Recommendation" en highlight
 - Footer avec Run ID, nombre de signals analysés, lien vers le dashboard
@@ -472,7 +472,7 @@ export async function sendBriefSlack(brief, signals, watchlist, runId) {
   const blocks = buildSlackBlocks(brief, signals, runId);
 
   await axios.post(process.env[watchlist.delivery.slack.webhookUrl], {
-    text: `*MobilitySignal Brief* — ${signals.length} signals analyzed`,
+    text: `*Mobility Signal Intelligence Brief* — ${signals.length} signals analyzed`,
     blocks,
   });
 
@@ -486,7 +486,7 @@ function buildSlackBlocks(brief, signals, runId) {
   return [
     {
       type: 'header',
-      text: { type: 'plain_text', text: '🛰 MobilitySignal — Morning Brief' }
+      text: { type: 'plain_text', text: '🛰 Mobility Signal Intelligence — Morning Brief' }
     },
     {
       type: 'section',
@@ -544,7 +544,7 @@ export async function sendBriefWebhook(brief, signals, watchlist, runId) {
 
 ### 8. Interface de configuration dans le dashboard
 
-L'agent a besoin d'une interface dans MobilitySignal pour être configuré, activé, et monitoré. Pas un panel de plus — une **section "Agent" accessible depuis la nav** ou depuis un bouton dans Panel 3.
+L'agent a besoin d'une interface dans Mobility Signal Intelligence pour être configuré, activé, et monitoré. Pas un panel de plus — une **section "Agent" accessible depuis la nav** ou depuis un bouton dans Panel 3.
 
 #### 8.1 Layout de l'interface agent
 
@@ -580,7 +580,7 @@ GET    /api/agent/status          → statut du dernier run + prochain run prév
 
 #### 8.3 Bouton "RUN NOW" — pour la démo
 
-C'est le bouton le plus important pour le 10 mars. Permet de déclencher l'agent en live devant MobilitySignal, sans attendre le cron du lendemain matin.
+C'est le bouton le plus important pour le 10 mars. Permet de déclencher l'agent en live devant Mobility Signal Intelligence, sans attendre le cron du lendemain matin.
 
 ```js
 // backend/routes/agent.js
@@ -634,7 +634,7 @@ export function initScheduler() {
           console.error(`[scheduler] Run failed for "${watchlist.name}":`, err.message);
         }
       }, {
-        timezone: 'Europe/Madrid', // CET/CEST — timezone MobilitySignal
+        timezone: 'Europe/Madrid', // CET/CEST — timezone Mobility Signal Intelligence
       });
 
       scheduledJobs.push({ watchlist: watchlist.id, job });
@@ -672,7 +672,7 @@ Chaque run est logué avec toutes ses métadonnées. L'interface du dashboard af
 {
   runId: "run_20260310_070012_a3f",
   watchlistId: "mobility-default",
-  watchlistName: "MobilitySignal Intelligence — Default",
+  watchlistName: "Mobility Signal Intelligence — Default",
   startTime: "2026-03-10T07:00:12.000Z",
   endTime: "2026-03-10T07:00:28.000Z",
   duration: 16420,               // ms
@@ -779,9 +779,9 @@ Si Claude API échoue ou si la livraison échoue sur tous les canaux, l'agent en
 async function sendAdminAlert(runId, error, watchlist) {
   // Email minimal sans HTML sophistiqué
   await resend.emails.send({
-    from: 'MobilitySignal <signal@tryroot.io>',
+    from: 'Mobility Signal Intelligence <signal@tryroot.io>',
     to: [process.env.ADMIN_EMAIL],
-    subject: `[MobilitySignal] Agent run FAILED — ${new Date().toLocaleDateString()}`,
+    subject: `[Mobility Signal Intelligence] Agent run FAILED — ${new Date().toLocaleDateString()}`,
     text: `Run ID: ${runId}\nWatchlist: ${watchlist.name}\nError: ${error}\n\nCheck dashboard for details.`,
   });
 }
@@ -835,9 +835,9 @@ AGENT_TIMEZONE=Europe/Madrid
 
 | | Clé Panel 3 | Clé Agent |
 |---|---|---|
-| Qui la fournit | L'utilisateur au runtime | MobilitySignal (fixe, en `.env`) |
+| Qui la fournit | L'utilisateur au runtime | Mobility Signal Intelligence (fixe, en `.env`) |
 | Où elle est stockée | Mémoire navigateur (éphémère) | Variable d'environnement serveur |
-| Qui paie | L'utilisateur | MobilitySignal (ou ROOT pour la démo) |
+| Qui paie | L'utilisateur | Mobility Signal Intelligence (ou ROOT pour la démo) |
 | Quota | Usage interactif | Usage automatisé quotidien |
 
 ---
@@ -938,12 +938,12 @@ Implémenter `backend/agent/scheduler.js` et les routes `backend/routes/agent.js
 **Type:** Feature · **Priorité:** P0 · **Estimation:** 1.5h · **Dépend de:** AS-026
 
 **Description**
-Implémenter `backend/delivery/emailDelivery.js` avec Resend. Template HTML de l'email : en-tête MobilitySignal, brief formaté, encadré Strategic Recommendation, footer avec Run ID et lien dashboard.
+Implémenter `backend/delivery/emailDelivery.js` avec Resend. Template HTML de l'email : en-tête Mobility Signal Intelligence, brief formaté, encadré Strategic Recommendation, footer avec Run ID et lien dashboard.
 
 **Acceptance Criteria**
 - [ ] `resend` installé (`npm install resend`)
 - [ ] `sendBriefEmail()` envoie l'email à tous les `recipients` de la watchlist
-- [ ] Expéditeur : `MobilitySignal <signal@tryroot.io>`
+- [ ] Expéditeur : `Mobility Signal Intelligence <signal@tryroot.io>`
 - [ ] Subject : template `watchlist.delivery.email.subject` avec `{{date}}` interpolé
 - [ ] Template HTML : en-tête logoté, sections du brief lisibles, bloc "Strategic Recommendation" en highlight cyan, footer avec runId + lien dashboard
 - [ ] Sur erreur Resend → log ERROR + retourne `{ channel: 'email', success: false, error }`
@@ -959,7 +959,7 @@ Implémenter `backend/delivery/slackDelivery.js`. Parse le brief markdown en sec
 
 **Acceptance Criteria**
 - [ ] `sendBriefSlack()` poste dans le channel configuré via le webhook Slack
-- [ ] Message contient : header "MobilitySignal", Executive Summary, Strategic Recommendation, footer (runId, signals count)
+- [ ] Message contient : header "Mobility Signal Intelligence", Executive Summary, Strategic Recommendation, footer (runId, signals count)
 - [ ] `parseBriefSections(brief)` extrait correctement les sections du markdown Claude
 - [ ] Sur erreur webhook → log ERROR + retourne `{ channel: 'slack', success: false, error }`
 - [ ] URL webhook lue depuis `process.env[watchlist.delivery.slack.webhookUrl]`
@@ -982,7 +982,7 @@ Implémenter `backend/delivery/webhookDelivery.js` et la fonction `deliver()` qu
 ---
 
 #### EPIC 11 — Dashboard Agent UI
-> Interface de configuration et monitoring dans MobilitySignal
+> Interface de configuration et monitoring dans Mobility Signal Intelligence
 
 ---
 
@@ -997,7 +997,7 @@ Créer `frontend/src/components/AgentConfig.vue`. Interface de configuration de 
 - [ ] Bouton SAVE → `POST /api/agent/config` → confirmation toast
 - [ ] Validation : au moins 1 query requise, schedule cron valide
 - [ ] Loading state pendant la sauvegarde
-- [ ] Design cohérent avec le système visuel MobilitySignal (PRD‑01)
+- [ ] Design cohérent avec le système visuel Mobility Signal Intelligence (PRD‑01)
 
 ---
 
@@ -1085,7 +1085,7 @@ Implémenter `backend/routes/history.js` avec les endpoints d'historique.
 #### Annexe A — Exemple de brief généré par l'agent (format email)
 
 ```
-MOBILITYSIGNAL SIGNAL — INTELLIGENCE BRIEF
+MOBILITY SIGNAL INTELLIGENCE — INTELLIGENCE BRIEF
 Monday, 10 March 2026 · 8 signals analyzed · Run ID: run_20260310_070028_b4c
 
 ─────────────────────────────────────
@@ -1096,7 +1096,7 @@ The automotive AI landscape shows accelerating bifurcation between OEM software
 sovereignty plays and ecosystem incumbent expansion. Apple's CarPlay GenAI
 integration represents the most immediate strategic threat to OEM platform
 independence this week. Conversely, GM's proprietary OS pivot and dealer AI agent
-adoption signal growing opportunities for MobilitySignal's intelligence clients.
+adoption signal growing opportunities for Mobility Signal Intelligence's intelligence clients.
 
 ─────────────────────────────────────
 
@@ -1126,7 +1126,7 @@ Opportunities:
 
 ⚡ STRATEGIC RECOMMENDATION — NEXT 48 HOURS
 
-Position MobilitySignal Intelligence as the primary partner for OEMs evaluating
+Position Mobility Signal Intelligence as the primary partner for OEMs evaluating
 software sovereignty. The GM and BYD signals confirm this is board-level.
 Develop a "Platform Independence Radar" offering this week.
 
@@ -1157,4 +1157,4 @@ Total nouvelles dépendances : 3 packages légers, zero config externe.
 
 ---
 
-*Document : MobilitySignal PRD‑06 — Intelligence Agent · root_ · hello@tryroot.io · tryroot.io*
+*Document : Mobility Signal Intelligence PRD‑06 — Intelligence Agent · root_ · hello@tryroot.io · tryroot.io*

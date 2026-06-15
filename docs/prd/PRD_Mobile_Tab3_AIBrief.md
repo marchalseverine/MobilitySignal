@@ -82,7 +82,7 @@ Le Brief Generator est l'onglet le plus dense en interactions : filtres, grille 
 │ INTELLIGENCE BRIEF             │
 │ AUTOMOTIVE AI                  │
 │ SIGNAL BRIEF                   │
-│ MOBILITYSIGNAL SIGNAL · DATE · N sigs  │
+│ MOBILITY SIGNAL INTELLIGENCE · DATE · N sigs  │
 ├────────────────────────────────┤
 │ ### Executive Summary          │
 │ ...                            │

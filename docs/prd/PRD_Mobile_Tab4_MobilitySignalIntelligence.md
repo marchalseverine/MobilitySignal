@@ -1,4 +1,4 @@
-# PRD — Mobile-First Responsive · Tab 4: MobilitySignal Intelligence (Agent)
+# PRD — Mobile-First Responsive · Tab 4: Mobility Signal Intelligence (Agent)
 
 **Version:** 1.0 · Mars 2026
 **Scope:** Adaptation mobile-first du panneau Intelligence Agent (tab `agent`)
@@ -47,7 +47,7 @@ Le panneau Agent se divise en 2 sections (Config + History) actuellement côte �
 
 ```
 ┌────────────────────────────────┐
-│ MOBILITYSIGNAL INTELLIGENCE            │  ← titre
+│ MOBILITY SIGNAL INTELLIGENCE            │  ← titre
 │ [● ACTIVE]  [INACTIVE]  [⚙]   │  ← statut + toggle
 ├────────────────────────────────┤
 │ [  CONFIG  ] [ HISTORY  ]      │  ← tabs internes mobile

@@ -1,4 +1,4 @@
-## PRD‑04 — MobilitySignal Panel 3: AI Brief Generator & Claude API
+## PRD‑04 — Mobility Signal Intelligence Panel 3: AI Brief Generator & Claude API
 
 > Version 1.0 · Author: root_ · March 5, 2026  
 > Scope: Panel 3 UI, signal selection, API key handling, Claude integration, markdown rendering
@@ -9,12 +9,12 @@
 
 #### 1.1 Global context
 
-- MobilitySignal is a **Vue 3 intelligence dashboard application** built as a 72‑hour prototype (SPA packagée avec Vite, voir PRD‑01).
-- Elle est présentée aux côtés d’une page de présentation ROOT × MobilitySignal existante mais reste un produit séparé, avec ses propres styles et sa propre logique.
+- Mobility Signal Intelligence is a **Vue 3 intelligence dashboard application** built as a 72‑hour prototype (SPA packagée avec Vite, voir PRD‑01).
+- Elle est présentée aux côtés d’une page de présentation ROOT × Mobility Signal Intelligence existante mais reste un produit séparé, avec ses propres styles et sa propre logique.
 - Panel 3 is the **“wow moment”** of the demo:
   - It takes curated signals from Panel 1,
   - Sends them to Anthropic Claude,
-  - Receives a structured executive brief tailored for MobilitySignal Intelligence.
+  - Receives a structured executive brief tailored for Mobility Signal Intelligence.
 
 #### 1.2 Purpose of Panel 3
 
@@ -211,14 +211,14 @@ The prompt must be constructed dynamically from:
 
 Include text similar to:
 
-> “You are a senior analyst at MobilitySignal Intelligence. You write concise executive briefs for the Chief of Intelligence and the Group CEO.”
+> “You are a senior analyst at Mobility Signal Intelligence. You write concise executive briefs for the Chief of Intelligence and the Group CEO.”
 
 #### 6.2 Project context
 
 Include:
 
-- MobilitySignal as a prototype dashboard.
-- Built by ROOT in ~72 hours for an MobilitySignal client context.
+- Mobility Signal Intelligence as a prototype dashboard.
+- Built by ROOT in ~72 hours for an Mobility Signal Intelligence client context.
 - Focus on automotive market + AI / data intelligence.
 
 #### 6.3 Selected signals section
@@ -256,7 +256,7 @@ The prompt must explicitly ask for a markdown response with **exact section titl
 Please respond in English using markdown with exactly these sections and headings:
 
 ### Executive Summary
-### Top 3 Signals for MobilitySignal
+### Top 3 Signals for Mobility Signal Intelligence
 ### Risks & Opportunities
 ### Strategic Recommendation
 ```
@@ -301,7 +301,7 @@ Additional instructions:
   - Extract the message text (markdown) from `response`.
   - Pass it to `renderBrief(markdown)` to convert into styled HTML.
   - Ensure:
-    - All four expected headings render as visual sections (`Executive Summary`, `Top 3 Signals for MobilitySignal`, `Risks & Opportunities`, `Strategic Recommendation`).
+    - All four expected headings render as visual sections (`Executive Summary`, `Top 3 Signals for Mobility Signal Intelligence`, `Risks & Opportunities`, `Strategic Recommendation`).
     - The `Strategic Recommendation` section appears inside a highlighted box (`rec-box`) with a label:
       - `⚡ RECOMMENDED ACTION`.
 

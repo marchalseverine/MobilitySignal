@@ -1,4 +1,4 @@
--- MobilitySignal — schema migration
+-- Mobility Signal Intelligence — schema migration
 -- Creates core tables, enables RLS, and adds policies.
 
 -- ---------------------------------------------------------------------------

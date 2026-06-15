@@ -215,9 +215,9 @@ onBeforeUnmount(() => {
     <div class="intro-content">
       <div class="intro-eyebrow">Prototype · March 2026 · Confidential</div>
       <div class="intro-title">
-        MobilitySignal<br /><span>Signal</span>
+        Mobility Signal<br /><span>Intelligence</span>
       </div>
-      <div class="intro-subtitle">Intelligence Dashboard · Prototype</div>
+      <div class="intro-subtitle">Dashboard · Prototype</div>
       <div class="intro-divider"></div>
 
       <div class="intro-context">
@@ -237,14 +237,14 @@ onBeforeUnmount(() => {
           <div class="ctx-number" style="color: var(--coral)">0</div>
           <div class="ctx-label">Templates used</div>
           <div class="ctx-desc">
-            Built from scratch, tailored to MobilitySignal Intelligence's sector
+            Built from scratch, tailored to Mobility Signal Intelligence's sector
           </div>
         </div>
       </div>
 
       <p class="intro-pitch">
         This prototype demonstrates what ROOT can build for
-        <strong>MobilitySignal Intelligence's clients</strong> — custom tools, delivered fast, where the client keeps
+        <strong>Mobility Signal Intelligence's clients</strong> — custom tools, delivered fast, where the client keeps
         <strong>100% ownership of the code</strong>. No generic SaaS. No 6‑month wait. A real product, in production.
       </p>
 
@@ -267,8 +267,8 @@ onBeforeUnmount(() => {
       <div class="nav-logo">
         <div class="pulse-dot"></div>
         <div>
-          <div class="logo-text">MOBILITYSIGNAL SIGNAL</div>
-          <div class="logo-sub">INTELLIGENCE DASHBOARD · LIVE</div>
+          <div class="logo-text">MOBILITY SIGNAL INTELLIGENCE</div>
+          <div class="logo-sub">DASHBOARD · LIVE</div>
         </div>
       </div>
       <div class="nav-tabs">

@@ -265,7 +265,7 @@ Dans Railway → Service → **Variables** → ajouter chaque variable :
 | `GNEWS_API_KEY` | Clé API GNews (fallback signals) |
 | `MOBILITYSIGNAL_OPENAI_API_KEY` | Clé OpenAI pour le brief de l'agent |
 | `RESEND_API_KEY` | Clé Resend pour l'envoi d'emails |
-| `RESEND_FROM` | Expéditeur email ex. `MobilitySignal <noreply@mobilitysignal.example.com>` |
+| `RESEND_FROM` | Expéditeur email ex. `Mobility Signal Intelligence <noreply@mobilitysignal.example.com>` |
 | `ADMIN_EMAIL` | Email destinataire par défaut |
 | `SLACK_WEBHOOK_URL` | URL webhook Slack |
 
@@ -377,7 +377,7 @@ Résultat attendu pour `/api/agent/status` :
 4. Cliquer **SAVE CONFIG**
 5. Les logs Railway doivent afficher :
    ```
-   [scheduler] Scheduled "MobilitySignal Intelligence — Default" — cron: 0 7 * * 1-5
+   [scheduler] Scheduled "Mobility Signal Intelligence — Default" — cron: 0 7 * * 1-5
    [scheduler] 1 watchlist(s) scheduled
    ```
 6. Cliquer **AGENT ACTIVE** pour activer

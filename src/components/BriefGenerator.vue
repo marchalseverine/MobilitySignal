@@ -266,11 +266,11 @@ async function generateBrief() {
     )
     .join('\n\n')
 
-  const prompt = `You are a senior analyst at MobilitySignal Intelligence. You write concise executive briefs for the Chief of Intelligence and the Group CEO.
+  const prompt = `You are a senior analyst at Mobility Signal Intelligence. You write concise executive briefs for the Chief of Intelligence and the Group CEO.
 
 Project context:
-- MobilitySignal is a prototype market intelligence dashboard for the automotive sector.
-- It was built by ROOT in ~72 hours as a demo for MobilitySignal Intelligence.
+- Mobility Signal Intelligence is a prototype market intelligence dashboard for the automotive sector.
+- It was built by ROOT in ~72 hours as a demo for Mobility Signal Intelligence.
 - Focus: automotive market, AI and data intelligence, OEM × AI partnerships, dealer AI adoption.
 
 Here are the selected signals:
@@ -280,7 +280,7 @@ ${signalContext}
 Please respond in English using markdown with exactly these sections and headings:
 
 ### Executive Summary
-### Top 3 Signals for MobilitySignal
+### Top 3 Signals for Mobility Signal Intelligence
 ### Risks & Opportunities
 ### Strategic Recommendation
 
@@ -563,7 +563,7 @@ If fewer than 3 signals are selected, still produce a meaningful "Top 3" section
             <div class="brief-kicker">INTELLIGENCE BRIEF</div>
             <div class="brief-main-title">AUTOMOTIVE AI<br>SIGNAL BRIEF</div>
             <div class="brief-dateline">
-              MOBILITYSIGNAL SIGNAL <span>·</span> <span>{{ briefDateFormatted }}</span> <span>·</span> <span>{{ analyzedSignalsCount }} SIGNALS ANALYZED</span>
+              MOBILITY SIGNAL INTELLIGENCE <span>·</span> <span>{{ briefDateFormatted }}</span> <span>·</span> <span>{{ analyzedSignalsCount }} SIGNALS ANALYZED</span>
               <span class="brief-dateline-powered">Powered by OPENAI via root_</span>
             </div>
             <div class="brief-body" v-html="briefHtml" />

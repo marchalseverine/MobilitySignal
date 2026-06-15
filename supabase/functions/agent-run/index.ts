@@ -81,7 +81,7 @@ Signal ${s.id} [${s.classification} · ${s.impact} IMPACT]:
     .join('\n')
 
   return `
-You are the intelligence engine behind MobilitySignal, an automated market intelligence system for MobilitySignal Intelligence — the data & market intelligence division of MobilitySignal Group.
+You are the intelligence engine behind Mobility Signal Intelligence, an automated market intelligence system — the data & market intelligence division of Mobility Signal Group.
 
 Today is ${date}.
 

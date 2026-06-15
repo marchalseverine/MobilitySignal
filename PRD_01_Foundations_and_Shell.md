@@ -1,4 +1,4 @@
-## PRD‑01 — MobilitySignal Foundations & Application Shell
+## PRD‑01 — Mobility Signal Intelligence Foundations & Application Shell
 
 > Version 1.0 · Author: root_ · March 5, 2026  
 > Scope: Foundations, visual system, single‑file architecture, shell & navigation hooks
@@ -9,18 +9,18 @@
 
 #### 1.1 Overall project
 
-- **Client**: MobilitySignal Intelligence (data & market intelligence division of MobilitySignal Group).  
+- **Client**: Mobility Signal Intelligence (data & market intelligence division of Mobility Signal Intelligence Group).  
 - **Goal**: Demonstrate ROOT’s ability to design and build a sector‑relevant product in **72 hours**, not just a slide deck.  
 - **Deliverables for the meeting**:
   - A **confidential access portal** (`index.html`) and a **presentation page** (`presentation.html`) already implemented and used as a narrative deck.
-  - A new **interactive demo product**, **MobilitySignal**, implemented as a single HTML file with a Vue‑based UI, which will be reachable from the presentation via navigation.
+  - A new **interactive demo product**, **Mobility Signal Intelligence**, implemented as a single HTML file with a Vue‑based UI, which will be reachable from the presentation via navigation.
 
-This PRD focuses on the **foundations and global shell** of the MobilitySignal product file. Other PRDs will define each functional panel in detail.
+This PRD focuses on the **foundations and global shell** of the Mobility Signal Intelligence product file. Other PRDs will define each functional panel in detail.
 
 #### 1.2 Positioning
 
 - We are not selling a SaaS platform; we are demonstrating **execution speed and product quality**.
-- MobilitySignal must:
+- Mobility Signal Intelligence must:
   - Look and feel like a **serious intelligence tool**.
   - Be **fully self‑contained** (single HTML file).
   - Be **safe to drop next to the existing portal/presentation** without build tooling or dependency conflicts.
@@ -48,15 +48,15 @@ This PRD focuses on the **foundations and global shell** of the MobilitySignal p
   - HTML5, CSS3 (ou SCSS), JavaScript/TypeScript dans des fichiers séparés.
   - Petites dépendances npm ciblées si nécessaire (par ex. utilitaires, markdown parser), en restant léger.
 - **Forbidden**:
-  - Coupler MobilitySignal au backend existant (le projet reste un front autonome).
+  - Coupler Mobility Signal Intelligence au backend existant (le projet reste un front autonome).
   - Changer le runtime du portail / de la présentation (`index.html`, `presentation.html` restent du vanilla HTML/CSS/JS, sans Vite).
 
 #### 2.3 Relation to the existing portal & presentation
 
 - `index.html` (portal) and `presentation.html` (deck) **stay exactly as they are**.
-- MobilitySignal is a **separate product file** that:
+- Mobility Signal Intelligence is a **separate product file** that:
   - Can be opened directly from the browser.
-  - Will later be **linked from the presentation** (e.g. a CTA button “Open MobilitySignal demo”).
+  - Will later be **linked from the presentation** (e.g. a CTA button “Open Mobility Signal Intelligence demo”).
   - May optionally link back to the presentation or to the portal, but this is not required by this PRD.
 - No global CSS or JS from `mobility_signal.html` must leak into other pages.
 
@@ -72,7 +72,7 @@ Le **runtime buildé** reste une page HTML unique servie par Vite, mais la sourc
 index.html (output Vite)
   <head>
     - <meta> tags
-    - <title>MobilitySignal — Intelligence Dashboard Prototype</title>
+    - <title>Mobility Signal Intelligence — Intelligence Dashboard Prototype</title>
     - Google Fonts (Rajdhani, Space Mono, DM Sans)
     - <link rel="stylesheet" href="/assets/index-xxxxx.css"> // bundle CSS
     - <script type="module" src="/assets/index-xxxxx.js"></script> // bundle JS
@@ -127,7 +127,7 @@ index.html (output Vite)
 
 ### 4. Design System
 
-The design language is **cinematic dark mode**, inspired by mission control dashboards and trading terminals. It must visually differentiate MobilitySignal from the marketing presentation while remaining consistent in quality and polish.
+The design language is **cinematic dark mode**, inspired by mission control dashboards and trading terminals. It must visually differentiate Mobility Signal Intelligence from the marketing presentation while remaining consistent in quality and polish.
 
 #### 4.1 Color palette
 
@@ -224,7 +224,7 @@ The intro screen is the very first thing the user sees when opening `mobility_si
   - Animated grid background + radial glow.
 - Content blocks:
   - Coral ROOT badge (e.g. `root_`).
-  - Main title: `MOBILITYSIGNAL SIGNAL`.
+  - Main title: `MOBILITY SIGNAL INTELLIGENCE`.
   - Subtitle: `Intelligence Dashboard · Prototype`.
   - Divider line.
   - Three stat blocks:
@@ -232,7 +232,7 @@ The intro screen is the very first thing the user sees when opening `mobility_si
     - `3 active modules`
     - `0 templates used`
   - Short pitch paragraph (in English) explaining:
-    - This is a prototype for MobilitySignal’s **clients**, not an internal tool.
+    - This is a prototype for Mobility Signal Intelligence’s **clients**, not an internal tool.
     - ROOT acts as a technical execution partner.
   - Primary CTA button: `"View the demo →"`.
   - `"Built in 72H"` badge in top‑right corner.
@@ -277,7 +277,7 @@ This PRD defines the **structure and basic behavior** of navigation; detailed co
 #### 7.1 Navigation bar
 
 - Content:
-  - Left: `MOBILITYSIGNAL SIGNAL` logo line (using Rajdhani).
+  - Left: `MOBILITY SIGNAL INTELLIGENCE` logo line (using Rajdhani).
   - Center: three tabs for panels:
     - `Signal Feed`
     - `Partnership Tracker`
@@ -390,7 +390,7 @@ At application level (whether in vanilla JS or Vue setup function / `data()`):
 
 #### 10.2 Separation of concerns
 
-- MobilitySignal must be **fully self‑contained**:
+- Mobility Signal Intelligence must be **fully self‑contained**:
   - No reliance on external CSS/JS from the presentation or portal.
   - No modification of global browser storage that could impact `index.html` or `presentation.html` behaviour.
 
@@ -398,7 +398,7 @@ At application level (whether in vanilla JS or Vue setup function / `data()`):
 
 ### 11. Summary & Dependencies
 
-- This PRD defines the **foundational layer** of the MobilitySignal product:
+- This PRD defines the **foundational layer** of the Mobility Signal Intelligence product:
   - Single file architecture.
   - Visual language.
   - Background and intro.

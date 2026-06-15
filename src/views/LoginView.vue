@@ -54,7 +54,7 @@ async function handleSubmit() {
 
     <div class="portal-wrap" :class="{ success: wrapSuccess }">
       <div class="portal-card">
-        <div class="portal-logo">root<span>_</span> × <span class="mobility-brand">mobilitysignal</span></div>
+        <div class="portal-logo">root<span>_</span> × <span class="mobility-brand">mobility signal</span></div>
         <div class="portal-label">Introduce el código de acceso</div>
         <form
           autocomplete="off"
@@ -85,7 +85,7 @@ async function handleSubmit() {
             {{ error }}
           </div>
         </form>
-        <div class="portal-badge">Confidencial · Uso exclusivo cliente MobilitySignal</div>
+        <div class="portal-badge">Confidencial · Uso exclusivo cliente Mobility Signal Intelligence</div>
       </div>
     </div>
   </div>

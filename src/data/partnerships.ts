@@ -33,7 +33,7 @@ export interface Partnership {
   desc?: string
   /** v2: partnership description */
   description?: string
-  /** v2: MobilitySignal assessment */
+  /** v2: Mobility Signal Intelligence assessment */
   signal?: string
   /** v2: source reference */
   source?: string
